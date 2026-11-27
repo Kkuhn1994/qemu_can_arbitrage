@@ -1,0 +1,790 @@
+ninja: Entering directory `build'
+[1/783] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[2/782] Compiling C object libsystem.a.p/hw_net_can_arbiter_communication.c.o
+../hw/net/can/arbiter_communication.c: In function ‘can_notify_arbiter_tx_complete’:
+../hw/net/can/arbiter_communication.c:62:16: warning: comparison of unsigned expression in ‘< 0’ is always false [-Wtype-limits]
+   62 |     } while (n < 0 && errno == EINTR);
+      |                ^
+../hw/net/can/arbiter_communication.c:66:11: warning: comparison of unsigned expression in ‘< 0’ is always false [-Wtype-limits]
+   66 |     if (n < 0)
+      |           ^
+[3/782] Compiling C object libsystem.a.p/net_can_can_socketcan.c.o
+[4/782] Compiling C object libsystem.a.p/hw_net_can_can_sja1000.c.o
+[5/782] Compiling C object libsystem.a.p/hw_pci_slotid_cap.c.o
+[6/782] Compiling C object libsystem.a.p/hw_net_can_can_kvaser_pci.c.o
+[7/782] Compiling C object libsystem.a.p/hw_pci_pci-hmp-cmds.c.o
+[8/782] Compiling C object libsystem.a.p/hw_pci_pci-qmp-cmds.c.o
+[9/782] Compiling C object libsystem.a.p/hw_pci_pcie_sriov.c.o
+[10/782] Compiling C object libsystem.a.p/hw_pci_pci_host.c.o
+[11/782] Compiling C object libsystem.a.p/hw_pci_shpc.c.o
+[12/782] Compiling C object libsystem.a.p/hw_pci_pci_bridge.c.o
+[13/782] Compiling C object libsystem.a.p/hw_pci_pcie.c.o
+[14/782] Compiling C object libsystem.a.p/hw_pci_pcie_aer.c.o
+[15/782] Compiling C object libsystem.a.p/hw_pci-bridge_pci_bridge_dev.c.o
+[16/782] Compiling C object libsystem.a.p/hw_pci_pcie_doe.c.o
+[17/782] Compiling C object libsystem.a.p/hw_pci-bridge_i82801b11.c.o
+[18/782] Compiling C object libsystem.a.p/hw_pci-bridge_gen_pcie_root_port.c.o
+[19/782] Compiling C object libsystem.a.p/hw_pci-bridge_pcie_pci_bridge.c.o
+[20/782] Compiling C object libsystem.a.p/hw_pci-bridge_pcie_root_port.c.o
+[21/782] Compiling C object libsystem.a.p/hw_pci-bridge_ioh3420.c.o
+[22/782] Compiling C object libsystem.a.p/hw_pci-bridge_xio3130_upstream.c.o
+[23/782] Compiling C object libsystem.a.p/hw_pci-bridge_pci_expander_bridge.c.o
+[24/782] Compiling C object libsystem.a.p/hw_pci-bridge_xio3130_downstream.c.o
+[25/782] Compiling C object libsystem.a.p/hw_pci-host_pam.c.o
+[26/782] Compiling C object libsystem.a.p/hw_pci-bridge_cxl_root_port.c.o
+[27/782] Compiling C object libsystem.a.p/hw_scsi_emulation.c.o
+[28/782] Compiling C object libsystem.a.p/hw_pci-bridge_cxl_upstream.c.o
+[29/782] Compiling C object libsystem.a.p/hw_pci-bridge_cxl_downstream.c.o
+[30/782] Compiling C object libsystem.a.p/hw_pci-host_gpex.c.o
+[31/782] Compiling C object libsystem.a.p/hw_pci-host_remote.c.o
+[32/782] Compiling C object libsystem.a.p/hw_pci-host_gpex-acpi.c.o
+[33/782] Compiling C object libsystem.a.p/hw_pci-host_i440fx.c.o
+[34/782] Compiling C object libsystem.a.p/hw_pci-host_q35.c.o
+[35/782] Compiling C object libsystem.a.p/hw_rtc_mc146818rtc.c.o
+[36/782] Compiling C object libsystem.a.p/hw_scsi_scsi-generic.c.o
+[37/782] Compiling C object libsystem.a.p/hw_scsi_esp-pci.c.o
+[38/782] Compiling C object libsystem.a.p/hw_scsi_scsi-bus.c.o
+[39/782] Compiling C object libsystem.a.p/hw_scsi_esp.c.o
+[40/782] Compiling C object libsystem.a.p/hw_scsi_mptendian.c.o
+[41/782] Compiling C object libsystem.a.p/hw_scsi_scsi-disk.c.o
+[42/782] Compiling C object libsystem.a.p/hw_scsi_mptconfig.c.o
+[43/782] Compiling C object libsystem.a.p/hw_scsi_mptsas.c.o
+[44/782] Compiling C object libsystem.a.p/hw_scsi_lsi53c895a.c.o
+[45/782] Compiling C object libsystem.a.p/hw_scsi_virtio-scsi-dataplane.c.o
+[46/782] Compiling C object libsystem.a.p/hw_scsi_megasas.c.o
+[47/782] Compiling C object libsystem.a.p/hw_scsi_vmw_pvscsi.c.o
+[48/782] Compiling C object libsystem.a.p/hw_scsi_vhost-scsi.c.o
+[49/782] Compiling C object libsystem.a.p/hw_sd_core.c.o
+[50/782] Compiling C object libsystem.a.p/hw_scsi_vhost-user-scsi.c.o
+[51/782] Compiling C object libsystem.a.p/hw_scsi_vhost-scsi-common.c.o
+[52/782] Compiling C object libsystem.a.p/hw_sd_sdhci-pci.c.o
+[53/782] Compiling C object libsystem.a.p/hw_smbios_smbios_type_38.c.o
+[54/782] Compiling C object libsystem.a.p/hw_smbios_smbios_legacy.c.o
+[55/782] Compiling C object libsystem.a.p/hw_timer_i8254_common.c.o
+[56/782] Compiling C object libsystem.a.p/hw_scsi_virtio-scsi.c.o
+[57/782] Compiling C object libsystem.a.p/hw_timer_i8254.c.o
+[58/782] Compiling C object libsystem.a.p/hw_tpm_tpm_tis_isa.c.o
+[59/782] Compiling C object libsystem.a.p/hw_sd_sdhci.c.o
+[60/782] Compiling C object libsystem.a.p/hw_timer_hpet.c.o
+[61/782] Compiling C object libsystem.a.p/hw_sd_sd.c.o
+[62/782] Compiling C object libsystem.a.p/hw_tpm_tpm_tis_common.c.o
+[63/782] Compiling C object libsystem.a.p/hw_tpm_tpm_ppi.c.o
+[64/782] Compiling C object libsystem.a.p/hw_smbios_smbios.c.o
+[65/782] Compiling C object libsystem.a.p/hw_tpm_tpm_crb.c.o
+[66/782] Compiling C object libsystem.a.p/hw_uefi_hardware-info.c.o
+[67/782] Compiling C object libsystem.a.p/hw_usb_combined-packet.c.o
+[68/782] Compiling C object libsystem.a.p/hw_uefi_ovmf-log.c.o
+[69/782] Compiling C object libsystem.a.p/hw_usb_desc-msos.c.o
+[70/782] Compiling C object libsystem.a.p/hw_usb_pcap.c.o
+[71/782] Compiling C object libsystem.a.p/hw_usb_core.c.o
+[72/782] Compiling C object libsystem.a.p/hw_ufs_lu.c.o
+[73/782] Compiling C object libsystem.a.p/hw_usb_desc.c.o
+[74/782] Compiling C object libsystem.a.p/hw_usb_bus.c.o
+[75/782] Compiling C object libsystem.a.p/hw_usb_libhw.c.o
+[76/782] Compiling C object libsystem.a.p/hw_ufs_ufs.c.o
+[77/782] Compiling C object libsystem.a.p/hw_usb_hcd-ohci-pci.c.o
+[78/782] Compiling C object libsystem.a.p/hw_usb_hcd-ehci-pci.c.o
+[79/782] Compiling C object libsystem.a.p/hw_usb_hcd-uhci.c.o
+[80/782] Compiling C object libsystem.a.p/hw_usb_hcd-ohci.c.o
+[81/782] Compiling C object libsystem.a.p/hw_usb_hcd-xhci-nec.c.o
+[82/782] Compiling C object libsystem.a.p/hw_usb_dev-hub.c.o
+[83/782] Compiling C object libsystem.a.p/hw_usb_hcd-xhci-pci.c.o
+[84/782] Compiling C object libsystem.a.p/hw_usb_dev-hid.c.o
+[85/782] Compiling C object libsystem.a.p/hw_usb_hcd-xhci-sysbus.c.o
+[86/782] Compiling C object libsystem.a.p/hw_usb_dev-wacom.c.o
+[87/782] Compiling C object libsystem.a.p/hw_usb_hcd-ehci.c.o
+[88/782] Compiling C object libsystem.a.p/hw_usb_dev-storage-bot.c.o
+[89/782] Compiling C object libsystem.a.p/hw_usb_dev-storage-classic.c.o
+[90/782] Compiling C object libsystem.a.p/hw_usb_dev-storage.c.o
+[91/782] Compiling C object libsystem.a.p/hw_usb_dev-network.c.o
+[92/782] Compiling C object libsystem.a.p/hw_usb_hcd-xhci.c.o
+[93/782] Compiling C object libsystem.a.p/hw_usb_dev-smartcard-reader.c.o
+[94/782] Compiling C object libsystem.a.p/hw_usb_dev-serial.c.o
+[95/782] Compiling C object libsystem.a.p/hw_usb_u2f.c.o
+[96/782] Compiling C object libsystem.a.p/hw_usb_dev-audio.c.o
+[97/782] Compiling C object libsystem.a.p/hw_usb_dev-uas.c.o
+[98/782] Compiling C object libsystem.a.p/hw_usb_u2f-passthru.c.o
+[99/782] Compiling C object libsystem.a.p/hw_usb_dev-mtp.c.o
+[100/782] Compiling C object libsystem.a.p/hw_vfio_container.c.o
+[101/782] Compiling C object libsystem.a.p/hw_usb_xen-usb.c.o
+[102/782] Compiling C object libsystem.a.p/hw_vfio_helpers.c.o
+[103/782] Compiling C object libsystem.a.p/hw_vfio_kvm-helpers.c.o
+[104/782] Compiling C object libsystem.a.p/hw_vfio_cpr-legacy.c.o
+[105/782] Compiling C object libsystem.a.p/hw_vfio_cpr.c.o
+[106/782] Compiling C object libsystem.a.p/hw_vfio_container-legacy.c.o
+[107/782] Compiling C object libsystem.a.p/hw_vfio_listener.c.o
+[108/782] Compiling C object libsystem.a.p/hw_vfio_igd.c.o
+[109/782] Compiling C object libsystem.a.p/hw_vfio_device.c.o
+[110/782] Compiling C object libsystem.a.p/hw_vfio_pci-quirks.c.o
+[111/782] Compiling C object libsystem.a.p/hw_vfio_migration-multifd.c.o
+[112/782] Compiling C object libsystem.a.p/hw_vfio_region.c.o
+[113/782] Compiling C object libsystem.a.p/hw_vfio_cpr-iommufd.c.o
+[114/782] Compiling C object libsystem.a.p/hw_vfio_migration.c.o
+[115/782] Compiling C object libsystem.a.p/hw_vfio-user_container.c.o
+[116/782] Compiling C object libsystem.a.p/hw_vfio-user_device.c.o
+[117/782] Compiling C object libsystem.a.p/hw_vfio_iommufd.c.o
+[118/782] Compiling C object libsystem.a.p/hw_virtio_iothread-vq-mapping.c.o
+[119/782] Compiling C object libsystem.a.p/hw_vfio_pci.c.o
+[120/782] Compiling C object libsystem.a.p/hw_virtio_virtio-bus.c.o
+[121/782] Compiling C object libsystem.a.p/hw_vfio_display.c.o
+[122/782] Compiling C object libsystem.a.p/hw_virtio_virtio-config-io.c.o
+[123/782] Compiling C object libsystem.a.p/hw_vfio-user_pci.c.o
+[124/782] Compiling C object libsystem.a.p/hw_vfio-user_proxy.c.o
+[125/782] Compiling C object libsystem.a.p/hw_virtio_vhost-iova-tree.c.o
+[126/782] Compiling C object libsystem.a.p/hw_virtio_vhost-vsock-common.c.o
+[127/782] Compiling C object libsystem.a.p/hw_virtio_vdpa-dev.c.o
+[128/782] Compiling C object libsystem.a.p/hw_virtio_virtio-crypto.c.o
+[129/782] Compiling C object libsystem.a.p/hw_virtio_virtio-mmio.c.o
+[130/782] Compiling C object libsystem.a.p/hw_virtio_vhost-kernel.c.o
+[131/782] Compiling C object libsystem.a.p/hw_virtio_virtio-qmp.c.o
+[132/782] Compiling C object libsystem.a.p/hw_virtio_virtio-iommu.c.o
+[133/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-gpio.c.o
+[134/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-test-device.c.o
+[135/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-base.c.o
+[136/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-i2c.c.o
+[137/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-rng.c.o
+[138/782] Compiling C object libsystem.a.p/hw_virtio_virtio-pci.c.o
+[139/782] Compiling C object libsystem.a.p/hw_virtio_vhost.c.o
+[140/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-snd.c.o
+[141/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user.c.o
+[142/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-spi.c.o
+[143/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-rtc.c.o
+[144/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-input.c.o
+[145/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-i2c-pci.c.o
+[146/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-test-device-pci.c.o
+[147/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-gpio-pci.c.o
+[148/782] Compiling C object libsystem.a.p/hw_virtio_virtio.c.o
+[149/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-spi-pci.c.o
+[150/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-rng-pci.c.o
+[151/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-rtc-pci.c.o
+[152/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-input-pci.c.o
+[153/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-vsock.c.o
+[154/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-snd-pci.c.o
+[155/782] Compiling C object libsystem.a.p/hw_virtio_vhost-shadow-virtqueue.c.o
+[156/782] Compiling C object libsystem.a.p/hw_virtio_vhost-vdpa.c.o
+[157/782] Compiling C object libsystem.a.p/hw_virtio_virtio-rng.c.o
+[158/782] Compiling C object libsystem.a.p/hw_virtio_virtio-rtc.c.o
+[159/782] Compiling C object libsystem.a.p/hw_virtio_virtio-pmem.c.o
+[160/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-fs.c.o
+[161/782] Compiling C object libsystem.a.p/hw_virtio_virtio-nsm.c.o
+[162/782] Compiling C object libsystem.a.p/hw_virtio_virtio-balloon.c.o
+[163/782] Compiling C object libsystem.a.p/hw_virtio_vhost-vsock.c.o
+[164/782] Compiling C object libsystem.a.p/hw_virtio_vhost-vsock-pci.c.o
+[165/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-blk-pci.c.o
+[166/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-vsock-pci.c.o
+[167/782] Compiling C object libsystem.a.p/hw_virtio_virtio-mem.c.o
+[168/782] Compiling C object libsystem.a.p/hw_virtio_vhost-scsi-pci.c.o
+[169/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-scsi-pci.c.o
+[170/782] Compiling C object libsystem.a.p/hw_virtio_vhost-user-fs-pci.c.o
+[171/782] Compiling C object libsystem.a.p/hw_virtio_virtio-crypto-pci.c.o
+[172/782] Compiling C object libsystem.a.p/hw_virtio_virtio-rng-pci.c.o
+[173/782] Compiling C object libsystem.a.p/hw_virtio_virtio-input-pci.c.o
+[174/782] Compiling C object libsystem.a.p/hw_virtio_virtio-input-host-pci.c.o
+[175/782] Compiling C object libsystem.a.p/hw_virtio_virtio-rtc-pci.c.o
+[176/782] Compiling C object libsystem.a.p/hw_virtio_virtio-nsm-pci.c.o
+[177/782] Compiling C object libsystem.a.p/hw_virtio_virtio-balloon-pci.c.o
+[178/782] Compiling C object libsystem.a.p/hw_virtio_virtio-9p-pci.c.o
+[179/782] Compiling C object libsystem.a.p/hw_virtio_virtio-scsi-pci.c.o
+[180/782] Compiling C object libsystem.a.p/hw_virtio_virtio-serial-pci.c.o
+[181/782] Compiling C object libsystem.a.p/hw_virtio_virtio-blk-pci.c.o
+[182/782] Compiling C object libsystem.a.p/hw_virtio_virtio-pmem-pci.c.o
+[183/782] Compiling C object libsystem.a.p/hw_virtio_virtio-net-pci.c.o
+[184/782] Compiling C object libsystem.a.p/hw_virtio_virtio-acpi.c.o
+[185/782] Compiling C object libsystem.a.p/hw_virtio_virtio-mem-pci.c.o
+[186/782] Compiling C object libsystem.a.p/hw_virtio_virtio-hmp-cmds.c.o
+[187/782] Compiling C object libsystem.a.p/hw_virtio_virtio-iommu-pci.c.o
+[188/782] Compiling C object libsystem.a.p/hw_watchdog_wdt_ib700.c.o
+[189/782] Compiling C object libsystem.a.p/hw_virtio_vdpa-dev-pci.c.o
+[190/782] Compiling C object libsystem.a.p/hw_virtio_virtio-md-pci.c.o
+[191/782] Compiling C object libsystem.a.p/hw_xen_xen-backend.c.o
+[192/782] Compiling C object libsystem.a.p/hw_xen_xen-bus-helper.c.o
+[193/782] Compiling C object libsystem.a.p/hw_watchdog_wdt_i6300esb.c.o
+[194/782] Compiling C object libsystem.a.p/hw_xen_xen_pvdev.c.o
+[195/782] Compiling C object libsystem.a.p/gdbstub_syscalls.c.o
+[196/782] Compiling C object libsystem.a.p/hw_xen_xen_devconfig.c.o
+[197/782] Compiling C object libsystem.a.p/hw_xen_xen-legacy-backend.c.o
+[198/782] Compiling C object libsystem.a.p/cpu-target.c.o
+[199/782] Compiling C object libsystem.a.p/block_block-ram-registrar.c.o
+[200/782] Compiling C object libsystem.a.p/hw_xen_xen-bus.c.o
+[201/782] Compiling C object libsystem.a.p/system_arch_init.c.o
+[202/782] Compiling C object libsystem.a.p/block_qapi-system.c.o
+[203/782] Compiling C object libsystem.a.p/block_blkreplay.c.o
+[204/782] Compiling C object libsystem.a.p/gdbstub_system.c.o
+[205/782] Compiling C object libsystem.a.p/block_monitor_block-hmp-cmds.c.o
+[206/782] Compiling C object libsystem.a.p/gdbstub_gdbstub.c.o
+[207/782] Compiling C object libsystem.a.p/system_bootdevice.c.o
+[208/782] Compiling C object libsystem.a.p/system_ioport.c.o
+[209/782] Compiling C object libsystem.a.p/system_dirtylimit.c.o
+[210/782] Compiling C object libsystem.a.p/system_dma-helpers.c.o
+[211/782] Compiling C object libsystem.a.p/system_ram-discard-manager.c.o
+[212/782] Compiling C object libsystem.a.p/system_globals.c.o
+[213/782] Compiling C object libsystem.a.p/system_cpu-timers.c.o
+[214/782] Compiling C object libsystem.a.p/system_memory_mapping.c.o
+[215/782] Compiling C object libsystem.a.p/system_ram-block-attributes.c.o
+[216/782] Compiling C object libsystem.a.p/system_cpus.c.o
+[217/782] Compiling C object libsystem.a.p/system_watchpoint.c.o
+[218/782] Compiling C object libsystem.a.p/system_rtc.c.o
+[219/782] Compiling C object libsystem.a.p/system_tpm-hmp-cmds.c.o
+[220/782] Compiling C object libsystem.a.p/system_runstate-hmp-cmds.c.o
+[221/782] Compiling C object libsystem.a.p/system_qdev-monitor.c.o
+[222/782] Compiling C object libsystem.a.p/system_vl.c.o
+[223/782] Compiling C object libsystem.a.p/system_device_tree.c.o
+[224/782] Compiling C object libsystem.a.p/target-info-qom.c.o
+[225/782] Compiling C object libsystem.a.p/system_memory.c.o
+[226/782] Compiling C object libsystem.a.p/system_qtest.c.o
+[227/782] Compiling C object libsystem.a.p/system_runstate.c.o
+[228/782] Compiling C object libsystem.a.p/ui_curses.c.o
+[229/782] Compiling C object libsystem.a.p/ui_egl-helpers.c.o
+[230/782] Compiling C object libsystem.a.p/system_physmem.c.o
+[231/782] Compiling C object libsystem.a.p/chardev_baum.c.o
+[232/782] Compiling C object libsystem.a.p/chardev_spice.c.o
+[233/782] Compiling C object libsystem.a.p/ui_spice-core.c.o
+[234/782] Compiling C object libsystem.a.p/accel_qtest_qtest.c.o
+[235/782] Compiling C object libsystem.a.p/ui_spice-display.c.o
+[236/782] Compiling C object libsystem.a.p/ui_spice-app.c.o
+[237/782] Compiling C object libsystem.a.p/ui_gtk-gl-area.c.o
+[238/782] Compiling C object libsystem.a.p/ui_gtk-clipboard.c.o
+[239/782] Compiling C object libsystem.a.p/ui_gtk-egl.c.o
+[240/782] Compiling C object libsystem.a.p/ui_sdl2-gl.c.o
+[241/782] Compiling C object libsystem.a.p/ui_sdl2.c.o
+[242/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu-base.c.o
+[243/782] Compiling C object libsystem.a.p/hw_display_qxl-logger.c.o
+[244/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu-udmabuf.c.o
+[245/782] Compiling C object libsystem.a.p/ui_gtk.c.o
+[246/782] Compiling C object libsystem.a.p/hw_display_vhost-user-gpu.c.o
+[247/782] Compiling C object libsystem.a.p/hw_display_qxl-render.c.o
+[248/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu-gl.c.o
+[249/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu.c.o
+[250/782] Compiling C object libsystem.a.p/hw_display_qxl.c.o
+[251/782] Compiling C object libsystem.a.p/hw_display_vhost-user-gpu-pci.c.o
+[252/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu-pci.c.o
+[253/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu-pci-gl.c.o
+[254/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu-pci-rutabaga.c.o
+[255/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu-rutabaga.c.o
+[256/782] Compiling C object libsystem.a.p/hw_display_virtio-gpu-virgl.c.o
+[257/782] Compiling C object libsystem.a.p/hw_uefi_var-service-pcap.c.o
+[258/782] Compiling C object libsystem.a.p/hw_display_virtio-vga.c.o
+[259/782] Compiling C object libsystem.a.p/hw_display_vhost-user-vga.c.o
+[260/782] Compiling C object libsystem.a.p/hw_display_virtio-vga-gl.c.o
+[261/782] Compiling C object libsystem.a.p/hw_display_virtio-vga-rutabaga.c.o
+[262/782] Compiling C object libsystem.a.p/hw_uefi_var-service-core.c.o
+[263/782] Compiling C object libsystem.a.p/hw_uefi_var-service-json.c.o
+[264/782] Compiling C object libsystem.a.p/hw_uefi_var-service-auth.c.o
+[265/782] Compiling C object libsystem.a.p/hw_uefi_var-service-guid.c.o
+[266/782] Compiling C object libsystem.a.p/hw_uefi_var-service-vars.c.o
+[267/782] Compiling C object libsystem.a.p/hw_uefi_var-service-sysbus.c.o
+[268/782] Compiling C object libsystem.a.p/hw_uefi_var-service-utils.c.o
+[269/782] Compiling C object libsystem.a.p/hw_usb_ccid-card-passthru.c.o
+[270/782] Compiling C object libsystem.a.p/hw_uefi_var-service-siglist.c.o
+[271/782] Compiling C object libsystem.a.p/hw_usb_quirks.c.o
+[272/782] Compiling C object libsystem.a.p/hw_usb_ccid-card-emulated.c.o
+[273/782] Compiling C object libsystem.a.p/hw_uefi_var-service-policy.c.o
+[274/782] Compiling C object libsystem.a.p/hw_uefi_var-service-pkcs7.c.o
+[275/782] Compiling C object libcommon.a.p/accel_accel-common.c.o
+[276/782] Compiling C object libcommon.a.p/disas_objdump.c.o
+[277/782] Compiling C object libcommon.a.p/disas_disas-host.c.o
+[278/782] Compiling C object libcommon.a.p/disas_capstone.c.o
+[279/782] Compiling C object libcommon.a.p/disas_disas-target.c.o
+[280/782] Compiling C object libsystem.a.p/hw_usb_redirect.c.o
+[281/782] Compiling C object libcommon.a.p/disas_disas-common.c.o
+[282/782] Compiling C object libcommon.a.p/plugins_loader.c.o
+[283/782] Compiling C object libsystem.a.p/hw_usb_host-libusb.c.o
+[284/782] Compiling C object libcommon.a.p/cpu-common.c.o
+[285/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_arch_dump.c.o
+[286/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_arch_memory_mapping.c.o
+[287/782] Compiling C object libcommon.a.p/hw_core_machine-smp.c.o
+[288/782] Compiling C object libcommon.a.p/hw_core_cpu-common.c.o
+[289/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_cpu-system.c.o
+[290/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_cpu-apic.c.o
+[291/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_hyperv.c.o
+[292/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_machine.c.o
+[293/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_monitor.c.o
+[294/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_kvm-cpu.c.o
+[295/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_vmsr_energy.c.o
+[296/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_tdx-quote-generator.c.o
+[297/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_tcg-cpu.c.o
+[298/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_excp_helper.c.o
+[299/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_tdx.c.o
+[300/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_xen-emu.c.o
+[301/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_sev.c.o
+[302/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_fpu_helper.c.o
+[303/782] Compiling C object libcommon.a.p/fpu_softfloat.c.o
+[304/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_decode.c.o
+[305/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_flags.c.o
+[306/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_mmu.c.o
+[307/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_emu.c.o
+[308/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_emulate_x86_helpers.c.o
+[309/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_smm_helper.c.o
+[310/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_kvm_kvm.c.o
+[311/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_bpt_helper.c.o
+[312/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_mshv_msr.c.o
+[313/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_misc_helper.c.o
+[314/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_e820_memory_layout.c.o
+[315/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_mshv_mshv-cpu.c.o
+[316/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_multiboot.c.o
+[317/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_monitor.c.o
+[318/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_svm_helper.c.o
+[319/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_fw_cfg.c.o
+[320/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_x86-cpu.c.o
+[321/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_system_seg_helper.c.o
+[322/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_x86.c.o
+[323/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_vapic.c.o
+[324/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_x86-iommu.c.o
+[325/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_isapc.c.o
+[326/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_acpi-microvm.c.o
+[327/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_microvm.c.o
+[328/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc_piix.c.o
+[329/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_microvm-dt.c.o
+[330/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_x86-common.c.o
+[331/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_vmmouse.c.o
+[332/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_amd_iommu.c.o
+[333/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_intel_iommu_accel.c.o
+[334/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_nitro_enclave.c.o
+[335/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_sgx-epc.c.o
+[336/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc_q35.c.o
+[337/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_vmport.c.o
+[338/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_sgx.c.o
+[339/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc_sysfw.c.o
+[340/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_acpi-common.c.o
+[341/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_port92.c.o
+[342/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_tdvf-hob.c.o
+[343/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc_sysfw_ovmf.c.o
+[344/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_clock.c.o
+[345/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_tdvf.c.o
+[346/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_intel_iommu.c.o
+[347/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_i8254.c.o
+[348/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_i8259.c.o
+[349/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_apic.c.o
+[350/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_overlay.c.o
+[351/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_ioapic.c.o
+[352/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_pc.c.o
+[353/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_acpi-build.c.o
+[354/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_primary_console.c.o
+[355/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_gnttab.c.o
+[356/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_xenstore.c.o
+[357/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_gdbstub.c.o
+[358/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_host-cpu.c.o
+[359/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_xsave_helper.c.o
+[360/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_xen_xen_platform.c.o
+[361/782] Compiling C object libqemu-x86_64-softmmu.a.p/target-info-stub.c.o
+[362/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_cpu-dump.c.o
+[363/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_i386_kvm_xen_evtchn.c.o
+[364/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_access.c.o
+[365/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_helper.c.o
+[366/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_tcg-cpu.c.o
+[367/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_cpu.c.o
+[368/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_bpt_helper.c.o
+[369/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_cc_helper.c.o
+[370/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_mem_helper.c.o
+[371/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_excp_helper.c.o
+[372/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_mpx_helper.c.o
+[373/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_int_helper.c.o
+[374/782] Compiling C object libqemu-x86_64-softmmu.a.p/dump_win_dump-x86.c.o
+[375/782] Compiling C object libqemu-x86_64-softmmu.a.p/accel_kvm_kvm-accel-ops.c.o
+[376/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_remote_memory.c.o
+[377/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_remote_proxy-memory-listener.c.o
+[378/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_misc_helper.c.o
+[379/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_block_dataplane_xen-block.c.o
+[380/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_intc_apic_common.c.o
+[381/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_seg_helper.c.o
+[382/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_intc_apic.c.o
+[383/782] Compiling C object qga/qemu-ga.p/meson-generated_.._qga-qapi-init-commands.c.o
+[384/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_intc_ioapic.c.o
+[385/782] Compiling C object libqemu-x86_64-softmmu.a.p/accel_kvm_kvm-all.c.o
+[386/782] Compiling C object libqemu-x86_64-softmmu.a.p/hw_isa_lpc_ich9.c.o
+[387/782] Compiling C object qga/qemu-ga.p/guest-agent-command-state.c.o
+[388/782] Compiling C object qga/qemu-ga.p/commands.c.o
+[389/782] Compiling C object contrib/elf2dmp/elf2dmp.p/main.c.o
+[390/782] Compiling C object qemu-io.p/qemu-io.c.o
+[391/782] Compiling C object qga/qemu-ga.p/main.c.o
+[392/782] Compiling C object qga/qemu-ga.p/commands-posix.c.o
+[393/782] Compiling C object qga/qemu-ga.p/commands-linux.c.o
+[394/782] Compiling C object qemu-nbd.p/qemu-nbd.c.o
+[395/782] Compiling C object storage-daemon/qemu-storage-daemon.p/qemu-storage-daemon.c.o
+[396/782] Compiling C object qemu-edid.p/qemu-edid.c.o
+[397/782] Compiling C object contrib/elf2dmp/elf2dmp.p/qemu_elf.c.o
+[398/782] Compiling C object storage-daemon/qemu-storage-daemon.p/meson-generated_.._qapi_qapi-init-commands.c.o
+[399/782] Compiling C object contrib/elf2dmp/elf2dmp.p/pdb.c.o
+[400/782] Compiling C object qemu-system-x86_64.p/system_main.c.o
+[401/782] Compiling C object qemu-edid.p/hw_display_edid-generate.c.o
+[402/782] Compiling C object contrib/vhost-user-blk/vhost-user-blk.p/vhost-user-blk.c.o
+[403/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_fpu_helper.c.o
+[404/782] Linking static target tests/libtestqapi.a
+[405/782] Compiling C object qemu-img.p/qemu-img.c.o
+[406/782] Compiling C object qemu-pr-helper.p/scsi_utils.c.o
+[407/782] Compiling C object contrib/ivshmem-server/ivshmem-server.p/ivshmem-server.c.o
+[408/782] Compiling C object contrib/vhost-user-input/vhost-user-input.p/main.c.o
+[409/782] Compiling C object tests/bench/qht-bench.p/qht-bench.c.o
+[410/782] Compiling C object contrib/vhost-user-gpu/vhost-user-gpu.p/vhost-user-gpu.c.o
+[411/782] Compiling C object qemu-vmsr-helper.p/tools_i386_qemu-vmsr-helper.c.o
+[412/782] Compiling C object tests/bench/qtree-bench.p/qtree-bench.c.o
+[413/782] Compiling C object qemu-pr-helper.p/scsi_qemu-pr-helper.c.o
+[414/782] Compiling C object tests/fp/fp-bench.p/fp-bench.c.o
+[415/782] Compiling C object tests/fp/fp-test-log2.p/fp-test-log2.c.o
+[416/782] Compiling C object tests/unit/test-resv-mem.p/test-resv-mem.c.o
+[417/782] Compiling C object contrib/vhost-user-gpu/vhost-user-gpu.p/virgl.c.o
+[418/782] Compiling C object tests/unit/test-bitmap.p/test-bitmap.c.o
+[419/782] Compiling C object tests/fp/fp-test.p/fp-test.c.o
+[420/782] Compiling C object tests/audio/test-audio.p/audio-stubs.c.o
+[421/782] Compiling C object tests/unit/test-div128.p/test-div128.c.o
+[422/782] Compiling C object tests/unit/test-mul64.p/test-mul64.c.o
+[423/782] Compiling C object tests/unit/test-x86-topo.p/test-x86-topo.c.o
+[424/782] Compiling C object tests/unit/test-shift128.p/test-shift128.c.o
+[425/782] Compiling C object tests/unit/test-int128.p/test-int128.c.o
+[426/782] Compiling C object tests/unit/test-bitcnt.p/test-bitcnt.c.o
+[427/782] Compiling C object tests/unit/test-bitops.p/test-bitops.c.o
+[428/782] Compiling C object tests/unit/test-qdist.p/test-qdist.c.o
+[429/782] Compiling C object tests/unit/test-coroutine.p/test-coroutine.c.o
+[430/782] Compiling C object tests/unit/test-coroutine.p/iothread.c.o
+[431/782] Compiling C object tests/unit/test-qht.p/test-qht.c.o
+[432/782] Compiling C object tests/unit/test-aio-multithread.p/test-aio-multithread.c.o
+[433/782] Compiling C object tests/unit/test-aio-multithread.p/iothread.c.o
+[434/782] Compiling C object tests/unit/test-throttle.p/iothread.c.o
+[435/782] Compiling C object tests/unit/test-aio.p/iothread.c.o
+[436/782] Compiling C object tests/fp/fp-test.p/.._.._fpu_softfloat.c.o
+[437/782] Compiling C object tests/unit/test-aio.p/test-aio.c.o
+[438/782] Compiling C object tests/unit/test-thread-pool.p/test-thread-pool.c.o
+[439/782] Compiling C object tests/unit/test-throttle.p/test-throttle.c.o
+[440/782] Compiling C object tests/unit/test-thread-pool.p/iothread.c.o
+[441/782] Compiling C object tests/fp/fp-bench.p/.._.._fpu_softfloat.c.o
+[442/782] Compiling C object tests/unit/test-hbitmap.p/iothread.c.o
+[443/782] Compiling C object tests/audio/test-audio.p/test-audio.c.o
+[444/782] Compiling C object tests/unit/test-bdrv-drain.p/iothread.c.o
+[445/782] Compiling C object tests/unit/test-blockjob.p/iothread.c.o
+[446/782] Compiling C object tests/fp/fp-test-log2.p/.._.._fpu_softfloat.c.o
+[447/782] Compiling C object tests/unit/test-bdrv-graph-mod.p/iothread.c.o
+[448/782] Compiling C object libqemu-x86_64-softmmu.a.p/target_i386_tcg_translate.c.o
+[449/782] Compiling C object tests/unit/test-hbitmap.p/test-hbitmap.c.o
+[450/782] Compiling C object tests/unit/test-blockjob-txn.p/test-blockjob-txn.c.o
+[451/782] Compiling C object tests/unit/test-bdrv-graph-mod.p/test-bdrv-graph-mod.c.o
+[452/782] Compiling C object tests/unit/test-blockjob-txn.p/iothread.c.o
+[453/782] Compiling C object tests/unit/test-blockjob.p/test-blockjob.c.o
+[454/782] Compiling C object tests/unit/test-block-backend.p/test-block-backend.c.o
+[455/782] Compiling C object tests/unit/test-bdrv-drain.p/test-bdrv-drain.c.o
+[456/782] Compiling C object tests/unit/test-block-accounting.p/iothread.c.o
+[457/782] Compiling C object tests/unit/test-block-backend.p/iothread.c.o
+[458/782] Compiling C object tests/unit/test-block-accounting.p/test-block-accounting.c.o
+[459/782] Compiling C object tests/unit/test-block-iothread.p/iothread.c.o
+[460/782] Compiling C object tests/unit/test-write-threshold.p/iothread.c.o
+[461/782] Compiling C object tests/unit/test-io-channel-socket.p/io-channel-helpers.c.o
+[462/782] Compiling C object tests/unit/test-io-task.p/iothread.c.o
+[463/782] Compiling C object tests/unit/test-io-channel-file.p/test-io-channel-file.c.o
+[464/782] Compiling C object tests/unit/test-authz-listfile.p/test-authz-listfile.c.o
+[465/782] Compiling C object tests/unit/test-io-channel-buffer.p/test-io-channel-buffer.c.o
+[466/782] Compiling C object tests/unit/test-write-threshold.p/test-write-threshold.c.o
+[467/782] Compiling C object tests/unit/test-io-channel-command.p/test-io-channel-command.c.o
+[468/782] Compiling C object tests/unit/test-block-iothread.p/test-block-iothread.c.o
+[469/782] Compiling C object tests/unit/test-io-channel-command.p/io-channel-helpers.c.o
+[470/782] Compiling C object tests/unit/test-io-channel-socket.p/test-io-channel-socket.c.o
+[471/782] Compiling C object tests/unit/test-io-channel-file.p/io-channel-helpers.c.o
+[472/782] Compiling C object tests/unit/test-io-channel-buffer.p/io-channel-helpers.c.o
+[473/782] Compiling C object tests/unit/test-io-channel-null.p/test-io-channel-null.c.o
+[474/782] Compiling C object tests/unit/test-timed-average.p/test-timed-average.c.o
+[475/782] Compiling C object tests/unit/test-nested-aio-poll.p/test-nested-aio-poll.c.o
+[476/782] Compiling C object tests/unit/test-crypto-block.p/test-crypto-block.c.o
+[477/782] Compiling C object tests/unit/test-image-locking.p/iothread.c.o
+[478/782] Compiling C object tests/unit/ptimer-test.p/ptimer-test-stubs.c.o
+[479/782] Compiling C object tests/unit/test-replication.p/iothread.c.o
+[480/782] Compiling C object tests/unit/test-io-channel-tls.p/test-io-channel-tls.c.o
+[481/782] Compiling C object tests/unit/test-image-locking.p/test-image-locking.c.o
+[482/782] Compiling C object tests/unit/test-io-channel-tls.p/io-channel-helpers.c.o
+[483/782] Compiling C object tests/unit/test-virtio-dmabuf.p/test-virtio-dmabuf.c.o
+[484/782] Compiling C object tests/unit/ptimer-test.p/_home_kkuhn_qemu_can_arbitrage_hw_core_ptimer.c.o
+[485/782] Compiling C object tests/unit/test-replication.p/test-replication.c.o
+[486/782] Compiling C object tests/unit/ptimer-test.p/ptimer-test.c.o
+[487/782] Compiling C object tests/unit/test-ram-discard-manager.p/test-ram-discard-manager-stubs.c.o
+[488/782] Compiling C object tests/unit/test-virtio-dmabuf.p/_home_kkuhn_qemu_can_arbitrage_hw_display_virtio-dmabuf.c.o
+[489/782] Compiling C object tests/unit/test-smp-parse.p/_home_kkuhn_qemu_can_arbitrage_hw_core_machine-smp.c.o
+[490/782] Compiling C object tests/unit/test-yank.p/test-yank.c.o
+[491/782] Compiling C object tests/unit/test-vmstate.p/test-vmstate.c.o
+[492/782] Compiling C object tests/unit/test-smp-parse.p/test-smp-parse.c.o
+[493/782] Compiling C object tests/unit/test-util-sockets.p/test-util-sockets.c.o
+[494/782] Compiling C object tests/unit/test-ram-discard-manager.p/_home_kkuhn_qemu_can_arbitrage_system_ram-discard-manager.c.o
+[495/782] Compiling C object tests/unit/test-qmp-cmds.p/test-qmp-cmds.c.o
+[496/782] Compiling C object tests/unit/test-util-filemonitor.p/test-util-filemonitor.c.o
+[497/782] Compiling C object tests/unit/test-ram-discard-manager.p/test-ram-discard-manager.c.o
+[498/782] Compiling C object tests/unit/test-qdev-global-props.p/test-qdev-global-props.c.o
+[499/782] Compiling C object tests/unit/test-qdev.p/test-qdev.c.o
+[500/782] Compiling C object tests/qtest/vmgenid-test.p/acpi-utils.c.o
+[501/782] Compiling C object tests/qtest/vmgenid-test.p/vmgenid-test.c.o
+[502/782] Compiling C object tests/qtest/test-filter-mirror.p/test-filter-mirror.c.o
+[503/782] Compiling C object tests/qtest/test-filter-redirector.p/test-filter-redirector.c.o
+[504/782] Compiling C object tests/qtest/fw_cfg-test.p/fw_cfg-test.c.o
+[505/782] Compiling C object tests/qtest/vmcoreinfo-test.p/vmcoreinfo-test.c.o
+[506/782] Compiling C object tests/qtest/e820-test.p/e820-test.c.o
+[507/782] Compiling C object tests/unit/test-char.p/test-char.c.o
+[508/782] Compiling C object tests/qtest/wdt_ib700-test.p/wdt_ib700-test.c.o
+[509/782] Compiling C object tests/qtest/dump-test.p/dump-test.c.o
+[510/782] Compiling C object tests/unit/test-qga.p/.._qtest_libqtest.c.o
+[511/782] Compiling C object tests/qtest/tco-test.p/tco-test.c.o
+[512/782] Compiling C object tests/qtest/endianness-test.p/endianness-test.c.o
+[513/782] Compiling C object tests/qtest/pvpanic-test.p/pvpanic-test.c.o
+[514/782] Compiling C object tests/qtest/ahci-test.p/ahci-test.c.o
+[515/782] Compiling C object tests/qtest/pvpanic-pci-test.p/pvpanic-pci-test.c.o
+[516/782] Compiling C object tests/qtest/tpm-crb-test.p/tpm-emu.c.o
+[517/782] Compiling C object tests/qtest/tpm-crb-test.p/tpm-crb-test.c.o
+[518/782] Compiling C object tests/qtest/ide-test.p/ide-test.c.o
+[519/782] Compiling C object tests/qtest/rtc-test.p/rtc-test.c.o
+[520/782] Compiling C object tests/qtest/tpm-crb-swtpm-test.p/tpm-crb-swtpm-test.c.o
+[521/782] Compiling C object tests/qtest/tpm-crb-swtpm-test.p/tpm-emu.c.o
+[522/782] Compiling C object tests/qtest/tpm-crb-test.p/tpm-tests.c.o
+[523/782] Compiling C object tests/qtest/tpm-crb-test.p/tpm-util.c.o
+[524/782] Compiling C object tests/qtest/tpm-crb-swtpm-test.p/tpm-tests.c.o
+[525/782] Compiling C object tests/qtest/tpm-crb-swtpm-test.p/tpm-util.c.o
+[526/782] Compiling C object tests/qtest/tpm-tis-test.p/tpm-tis-test.c.o
+[527/782] Compiling C object tests/qtest/tpm-tis-test.p/tpm-tests.c.o
+[528/782] Compiling C object tests/qtest/tpm-tis-swtpm-test.p/tpm-tis-swtpm-test.c.o
+[529/782] Compiling C object tests/qtest/tpm-tis-test.p/tpm-tis-util.c.o
+[530/782] Compiling C object tests/qtest/tpm-tis-swtpm-test.p/tpm-tests.c.o
+[531/782] Compiling C object tests/qtest/tpm-tis-test.p/tpm-util.c.o
+[532/782] Compiling C object tests/qtest/rtl8139-test.p/rtl8139-test.c.o
+[533/782] Compiling C object tests/qtest/tpm-tis-test.p/tpm-emu.c.o
+[534/782] Compiling C object tests/qtest/tpm-tis-swtpm-test.p/tpm-emu.c.o
+[535/782] Compiling C object tests/qtest/tpm-tis-swtpm-test.p/tpm-util.c.o
+[536/782] Compiling C object tests/qtest/tpm-tis-swtpm-test.p/tpm-tis-util.c.o
+[537/782] Compiling C object tests/qtest/q35-test.p/q35-test.c.o
+[538/782] Compiling C object tests/qtest/intel-iommu-test.p/intel-iommu-test.c.o
+[539/782] Compiling C object tests/qtest/virtio-net-failover.p/migration_postcopy-tests.c.o
+[540/782] Compiling C object tests/qtest/amd-iommu-test.p/amd-iommu-test.c.o
+[541/782] Compiling C object tests/qtest/iommu-intel-test.p/iommu-intel-test.c.o
+[542/782] Compiling C object tests/qtest/erst-test.p/erst-test.c.o
+[543/782] Compiling C object tests/qtest/bios-tables-test.p/acpi-utils.c.o
+[544/782] Compiling C object tests/qtest/virtio-net-failover.p/migration_framework.c.o
+[545/782] Compiling C object tests/qtest/iommu-intel-inv-test.p/iommu-intel-inv-test.c.o
+[546/782] Compiling C object tests/qtest/virtio-net-failover.p/migration_precopy-tests.c.o
+[547/782] Compiling C object tests/qtest/bios-tables-test.p/tpm-emu.c.o
+[548/782] Compiling C object tests/qtest/ivshmem-test.p/.._.._contrib_ivshmem-server_ivshmem-server.c.o
+[549/782] Compiling C object tests/qtest/hd-geo-test.p/hd-geo-test.c.o
+[550/782] Compiling C object tests/qtest/migration-test.p/migration_precopy-tests.c.o
+[551/782] Compiling C object tests/qtest/migration-test.p/migration_postcopy-tests.c.o
+[552/782] Compiling C object tests/qtest/migration-test.p/migration_framework.c.o
+[553/782] Compiling C object tests/qtest/qos-test.p/adm1266-test.c.o
+[554/782] Compiling C object tests/qtest/qos-test.p/megasas-test.c.o
+[555/782] Compiling C object tests/qtest/bios-tables-test.p/bios-tables-test.c.o
+[556/782] Compiling C object tests/qtest/qos-test.p/adm1272-test.c.o
+[557/782] Compiling C object tests/qtest/qos-test.p/max34451-test.c.o
+[558/782] Compiling C object tests/qtest/qos-test.p/nvme-test.c.o
+[559/782] Compiling C object tests/qtest/qos-test.p/tulip-test.c.o
+[560/782] Compiling C object tests/qtest/qos-test.p/igb-test.c.o
+[561/782] Compiling C object tests/qtest/qos-test.p/isl_pmbus_vr-test.c.o
+[562/782] Compiling C object tests/qtest/qos-test.p/virtio-blk-test.c.o
+[563/782] Compiling C object tests/qtest/qos-test.p/virtio-net-test.c.o
+[564/782] Compiling C object tests/qtest/qos-test.p/riscv-iommu-test.c.o
+[565/782] Compiling C object tests/qtest/qos-test.p/e1000e-test.c.o
+[566/782] Compiling C object tests/qtest/qos-test.p/sdhci-test.c.o
+[567/782] Compiling C object tests/qtest/virtio-net-failover.p/virtio-net-failover.c.o
+[568/782] Compiling C object tests/qtest/qos-test.p/virtio-iommu-test.c.o
+[569/782] Linking target qga/qga-ssh-test
+[570/782] Linking target qga/qemu-ga
+[571/782] Compiling C object tests/qtest/qos-test.p/vhost-user-blk-test.c.o
+[572/782] Compiling C object tests/qtest/qos-test.p/vhost-user-test.c.o
+[573/782] Compiling C object tests/qtest/qos-test.p/ufs-test.c.o
+[574/782] Linking target contrib/elf2dmp/elf2dmp
+[575/782] Compiling C object tests/qtest/qos-test.p/virtio-9p-test.c.o
+[576/782] Linking target qemu-edid
+[577/782] Linking target contrib/vhost-user-blk/vhost-user-blk
+[578/782] Linking target contrib/vhost-user-input/vhost-user-input
+[579/782] Linking target contrib/vhost-user-bridge/vhost-user-bridge
+[580/782] Linking target qemu-bridge-helper
+[581/782] Linking target contrib/vhost-user-scsi/vhost-user-scsi
+[582/782] Linking target contrib/vhost-user-gpu/vhost-user-gpu
+[583/782] Linking target tests/bench/qht-bench
+[584/782] Linking target tests/bench/qtree-bench
+[585/782] Linking target tests/bench/bufferiszero-bench
+[586/782] Linking target qemu-img
+[587/782] Linking target qemu-nbd
+[588/782] Linking target qemu-io
+[589/782] Linking target qemu-pr-helper
+[590/782] Linking target contrib/ivshmem-server/ivshmem-server
+[591/782] Linking target qemu-vmsr-helper
+[592/782] Linking target tests/bench/benchmark-crypto-hmac
+[593/782] Linking target tests/unit/check-block-qdict
+[594/782] Linking target tests/unit/check-qdict
+[595/782] Linking target tests/fp/fp-bench
+[596/782] Linking target tests/fp/fp-test-log2
+[597/782] Linking target tests/fp/fp-test
+[598/782] Linking target tests/bench/benchmark-crypto-akcipher
+[599/782] Linking target storage-daemon/qemu-storage-daemon
+[600/782] Linking target tests/bench/benchmark-crypto-hash
+[601/782] Linking target tests/bench/benchmark-crypto-cipher
+[602/782] Linking target tests/unit/check-qnum
+[603/782] Linking target tests/unit/check-qnull
+[604/782] Linking target tests/unit/check-qstring
+[605/782] Linking target tests/unit/check-qlist
+[606/782] Linking target tests/unit/check-qlit
+[607/782] Linking target tests/unit/check-qjson
+[608/782] Linking target tests/unit/check-qobject
+[609/782] Linking target tests/unit/check-json-parser
+[610/782] Linking target tests/unit/test-clone-visitor
+[611/782] Linking target tests/unit/test-qobject-output-visitor
+[612/782] Linking target tests/unit/test-error-report
+[613/782] Linking target tests/unit/test-forward-visitor
+[614/782] Linking target tests/unit/test-qobject-input-visitor
+[615/782] Linking target tests/unit/test-string-input-visitor
+[616/782] Linking target tests/unit/test-string-output-visitor
+[617/782] Linking target tests/unit/test-visitor-serialization
+[618/782] Linking target tests/unit/test-bitmap
+[619/782] Linking target tests/unit/test-resv-mem
+[620/782] Linking target tests/unit/test-div128
+[621/782] Linking target tests/unit/test-cutils
+[622/782] Linking target tests/unit/test-x86-topo
+[623/782] Linking target tests/unit/test-int128
+[624/782] Linking target tests/audio/test-audio
+[625/782] Linking target tests/unit/test-mul64
+[626/782] Linking target tests/unit/test-rcu-tailq
+[627/782] Linking target tests/unit/test-shift128
+[628/782] Linking target tests/unit/test-rcu-slist
+[629/782] Linking target tests/unit/rcutorture
+[630/782] Linking target tests/unit/test-qdist
+[631/782] Linking target tests/unit/test-rcu-simpleq
+[632/782] Linking target tests/unit/test-rcu-list
+[633/782] Linking target tests/unit/test-bitops
+[634/782] Linking target tests/unit/test-bitcnt
+[635/782] Linking target tests/unit/test-qht
+[636/782] Linking target tests/unit/test-qgraph
+[637/782] Linking target tests/unit/test-qtree
+[638/782] Linking target tests/unit/test-qemu-opts
+[639/782] Linking target tests/unit/check-qom-interface
+[640/782] Linking target tests/unit/test-keyval
+[641/782] Linking target tests/unit/check-qom-proplist
+[642/782] Linking target tests/unit/test-fifo
+[643/782] Linking target tests/unit/test-qapi-util
+[644/782] Linking target tests/unit/test-envlist
+[645/782] Linking target tests/unit/test-seccomp
+[646/782] Linking target tests/unit/test-logging
+[647/782] Linking target tests/unit/test-interval-tree
+[648/782] Linking target tests/unit/test-qmp-event
+[649/782] Linking target tests/unit/test-coroutine
+[650/782] Linking target tests/unit/test-bdrv-graph-mod
+[651/782] Linking target tests/unit/test-throttle
+[652/782] Linking target tests/unit/test-aio
+[653/782] Linking target tests/unit/test-blockjob
+[654/782] Linking target tests/unit/test-thread-pool
+[655/782] Linking target tests/unit/test-blockjob-txn
+[656/782] Linking target tests/unit/test-aio-multithread
+[657/782] Linking target tests/unit/test-bdrv-drain
+[658/782] Linking target tests/unit/test-block-backend
+[659/782] Linking target tests/unit/test-hbitmap
+[660/782] Linking target tests/unit/test-authz-simple
+[661/782] Linking target tests/unit/test-crypto-hash
+[662/782] Linking target tests/unit/test-authz-list
+[663/782] Linking target tests/unit/test-crypto-cipher
+[664/782] Linking target tests/unit/test-crypto-secret
+[665/782] Linking target tests/unit/test-crypto-hmac
+[666/782] Linking target tests/unit/test-crypto-der
+[667/782] Linking target tests/unit/test-crypto-akcipher
+[668/782] Linking target tests/unit/test-authz-listfile
+[669/782] Linking target tests/unit/test-block-accounting
+[670/782] Linking target tests/unit/test-io-channel-socket
+[671/782] Linking target tests/unit/test-write-threshold
+[672/782] Linking target tests/unit/test-io-channel-null
+[673/782] Linking target tests/unit/test-crypto-ivgen
+[674/782] Linking target tests/unit/test-block-iothread
+[675/782] Linking target tests/unit/test-timed-average
+[676/782] Linking target tests/unit/test-io-channel-command
+[677/782] Linking target tests/unit/test-crypto-afsplit
+[678/782] Linking target tests/unit/test-crypto-block
+[679/782] Linking target tests/unit/test-io-channel-buffer
+[680/782] Linking target tests/unit/test-io-channel-file
+[681/782] Linking target tests/unit/test-uuid
+[682/782] Linking target tests/unit/test-crypto-tlssession
+[683/782] Linking target tests/unit/test-authz-pam
+[684/782] Linking target tests/unit/test-crypto-tlscredsx509
+[685/782] Linking target tests/unit/ptimer-test
+[686/782] Linking target tests/unit/test-nested-aio-poll
+[687/782] Linking target tests/unit/test-io-channel-tls
+[688/782] Linking target tests/unit/test-iov
+[689/782] Linking target tests/unit/test-opts-visitor
+[690/782] Linking target tests/unit/test-xs-node
+[691/782] Linking target tests/unit/test-virtio-dmabuf
+[692/782] Linking target tests/unit/test-qmp-cmds
+[693/782] Linking target tests/unit/test-util-sockets
+[694/782] Linking target tests/unit/test-io-task
+[695/782] Linking target tests/unit/test-base64
+[696/782] Linking target tests/unit/test-crypto-pbkdf
+[697/782] Linking target tests/unit/test-smp-parse
+[698/782] Linking target tests/unit/test-xbzrle
+[699/782] Linking target tests/unit/test-bufferiszero
+[700/782] Linking target tests/unit/test-image-locking
+[701/782] Linking target tests/unit/test-ram-discard-manager
+[702/782] Linking target tests/unit/test-vmstate
+[703/782] Linking target tests/unit/test-util-filemonitor
+[704/782] Linking target tests/unit/test-replication
+[705/782] Linking target tests/unit/test-qga
+[706/782] Linking target tests/unit/test-yank
+[707/782] Linking target tests/qtest/pxe-test
+[708/782] Linking target tests/unit/test-qdev-global-props
+[709/782] Linking target tests/unit/test-qdev
+[710/782] Linking target tests/qtest/test-netfilter
+[711/782] Linking target tests/qtest/vmgenid-test
+[712/782] Linking target tests/unit/test-char
+[713/782] Linking target tests/qtest/test-filter-buffer
+[714/782] Linking target tests/qtest/test-filter-redirector
+[715/782] Linking target tests/qtest/test-filter-mirror
+[716/782] Linking target tests/qtest/fdc-test
+[717/782] Linking target tests/qtest/ahci-test
+[718/782] Linking target tests/qtest/dump-test
+[719/782] Linking target tests/qtest/vmcoreinfo-test
+[720/782] Linking target tests/qtest/e820-test
+[721/782] Linking target tests/qtest/fw_cfg-test
+[722/782] Linking target tests/qtest/tco-test
+[723/782] Linking target tests/qtest/endianness-test
+[724/782] Linking target tests/qtest/numa-test
+[725/782] Linking target tests/qtest/ide-test
+[726/782] Linking target tests/qtest/i440fx-test
+[727/782] Linking target tests/qtest/wdt_ib700-test
+[728/782] Linking target tests/qtest/ipmi-bt-test
+[729/782] Linking target tests/qtest/test-x86-cpuid-compat
+[730/782] Linking target tests/qtest/ipmi-kcs-test
+[731/782] Linking target qemu-system-x86_64
+[732/782] Linking target tests/qtest/pvpanic-test
+[733/782] Linking target tests/qtest/pvpanic-pci-test
+[734/782] Linking target tests/qtest/i82801b11-test
+[735/782] Linking target tests/qtest/intel-hda-test
+[736/782] Linking target tests/qtest/lpc-ich9-test
+[737/782] Linking target tests/qtest/ioh3420-test
+[738/782] Linking target tests/qtest/rtc-test
+[739/782] Linking target tests/qtest/usb-hcd-uhci-test
+[740/782] Linking target tests/qtest/usb-hcd-ehci-test
+[741/782] Linking target tests/qtest/usb-hcd-xhci-test
+[742/782] Linking target tests/qtest/tpm-crb-swtpm-test
+[743/782] Linking target tests/qtest/fuzz-virtio-scsi-test
+[744/782] Linking target tests/qtest/fuzz-e1000e-test
+[745/782] Linking target tests/qtest/tpm-tis-test
+[746/782] Linking target tests/qtest/tpm-crb-test
+[747/782] Linking target tests/qtest/rtl8139-test
+[748/782] Linking target tests/qtest/fuzz-megasas-test
+[749/782] Linking target tests/qtest/q35-test
+[750/782] Linking target tests/qtest/fuzz-sdcard-test
+[751/782] Linking target tests/qtest/fuzz-lsi53c895a-test
+[752/782] Linking target tests/qtest/fuzz-sb16-test
+[753/782] Linking target tests/qtest/virtio-balloon-test
+[754/782] Linking target tests/qtest/tpm-tis-swtpm-test
+[755/782] Linking target tests/qtest/intel-iommu-test
+[756/782] Linking target tests/qtest/iommu-intel-inv-test
+[757/782] Linking target tests/qtest/amd-iommu-test
+[758/782] Linking target tests/qtest/iommu-intel-test
+[759/782] Linking target tests/qtest/am53c974-test
+[760/782] Linking target tests/qtest/virtio-net-failover
+[761/782] Linking target tests/qtest/erst-test
+[762/782] Linking target tests/qtest/hd-geo-test
+[763/782] Linking target tests/qtest/ivshmem-test
+[764/782] Linking target tests/qtest/boot-order-test
+[765/782] Linking target tests/qtest/device-plug-test
+[766/782] Linking target tests/qtest/display-vga-test
+[767/782] Linking target tests/qtest/cpu-plug-test
+[768/782] Linking target tests/qtest/drive_del-test
+[769/782] Linking target tests/qtest/machine-none-test
+[770/782] Linking target tests/qtest/cxl-test
+[771/782] Linking target tests/qtest/device-introspect-test
+[772/782] Linking target tests/qtest/bios-tables-test
+[773/782] Linking target tests/qtest/qom-test
+[774/782] Linking target tests/qtest/cdrom-test
+[775/782] Linking target tests/qtest/test-hmp
+[776/782] Linking target tests/qtest/qmp-test
+[777/782] Linking target tests/qtest/qmp-cmd-test
+[778/782] Linking target tests/qtest/migration-test
+[779/782] Linking target tests/qtest/netdev-socket
+[780/782] Linking target tests/qtest/readconfig-test
+[781/782] Linking target tests/qtest/vnc-display-test
+[782/782] Linking target tests/qtest/qos-test

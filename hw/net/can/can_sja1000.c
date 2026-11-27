@@ -45,60 +45,61 @@
 
 #define ARBITER_SOCKET_PATH "/tmp/can-arbiter.sock"
 
-
-#define DPRINTF(fmt, ...) \
-    do { \
-        if (DEBUG_CAN) { \
-            qemu_log("[cansja]: " fmt , ## __VA_ARGS__); \
-        } \
+#define DPRINTF(fmt, ...)                              \
+    do                                                 \
+    {                                                  \
+        if (DEBUG_CAN)                                 \
+        {                                              \
+            qemu_log("[cansja]: " fmt, ##__VA_ARGS__); \
+        }                                              \
     } while (0)
-
-static int can_send_to_arbiter(qemu_can_frame frame,
-                               ArbiterResponse *response, CanSJA1000State *s);
 
 
 static int can_arbiter_connect(CanSJA1000State *s);
 
+static int init_ptp_clock(CanSJA1000State *s);
+
 static void can_sja_software_reset(CanSJA1000State *s)
 {
-    s->mode        &= ~0x31;
-    s->mode        |= 0x01;
-    s->status_pel  &= ~0x37;
-    s->status_pel  |= 0x34;
+    s->mode &= ~0x31;
+    s->mode |= 0x01;
+    s->status_pel &= ~0x37;
+    s->status_pel |= 0x34;
 
     s->rxbuf_start = 0x00;
-    s->rxmsg_cnt   = 0x00;
-    s->rx_cnt      = 0x00;
+    s->rxmsg_cnt = 0x00;
+    s->rx_cnt = 0x00;
 }
 
 void can_sja_hardware_reset(CanSJA1000State *s)
 {
     /* Reset by hardware, p10 */
-    s->mode        = 0x01;
-    s->status_pel  = 0x3c;
+    s->mode = 0x01;
+    s->status_pel = 0x3c;
     s->interrupt_pel = 0x00;
-    s->clock       = 0x00;
+    s->clock = 0x00;
     s->rxbuf_start = 0x00;
-    s->rxmsg_cnt   = 0x00;
-    s->rx_cnt      = 0x00;
+    s->rxmsg_cnt = 0x00;
+    s->rx_cnt = 0x00;
 
-    s->control     = 0x01;
-    s->status_bas  = 0x0c;
+    s->control = 0x01;
+    s->status_bas = 0x0c;
     s->interrupt_bas = 0x00;
 
     qemu_irq_lower(s->irq);
 }
 
-static
-void can_sja_single_filter(struct qemu_can_filter *filter,
-            const uint8_t *acr,  const uint8_t *amr, int extended)
+static void can_sja_single_filter(struct qemu_can_filter *filter,
+                                  const uint8_t *acr, const uint8_t *amr, int extended)
 {
-    if (extended) {
+    if (extended)
+    {
         filter->can_id = (uint32_t)acr[0] << 21;
         filter->can_id |= (uint32_t)acr[1] << 13;
         filter->can_id |= (uint32_t)acr[2] << 5;
         filter->can_id |= (uint32_t)acr[3] >> 3;
-        if (acr[3] & 4) {
+        if (acr[3] & 4)
+        {
             filter->can_id |= QEMU_CAN_RTR_FLAG;
         }
 
@@ -107,123 +108,151 @@ void can_sja_single_filter(struct qemu_can_filter *filter,
         filter->can_mask |= (uint32_t)amr[2] << 5;
         filter->can_mask |= (uint32_t)amr[3] >> 3;
         filter->can_mask = ~filter->can_mask & QEMU_CAN_EFF_MASK;
-        if (!(amr[3] & 4)) {
+        if (!(amr[3] & 4))
+        {
             filter->can_mask |= QEMU_CAN_RTR_FLAG;
         }
-    } else {
+    }
+    else
+    {
         filter->can_id = (uint32_t)acr[0] << 3;
         filter->can_id |= (uint32_t)acr[1] >> 5;
-        if (acr[1] & 0x10) {
+        if (acr[1] & 0x10)
+        {
             filter->can_id |= QEMU_CAN_RTR_FLAG;
         }
 
         filter->can_mask = (uint32_t)amr[0] << 3;
         filter->can_mask |= (uint32_t)amr[1] >> 5;
         filter->can_mask = ~filter->can_mask & QEMU_CAN_SFF_MASK;
-        if (!(amr[1] & 0x10)) {
+        if (!(amr[1] & 0x10))
+        {
             filter->can_mask |= QEMU_CAN_RTR_FLAG;
         }
     }
 }
 
-static
-void can_sja_dual_filter(struct qemu_can_filter *filter,
-            const uint8_t *acr,  const uint8_t *amr, int extended)
+static void can_sja_dual_filter(struct qemu_can_filter *filter,
+                                const uint8_t *acr, const uint8_t *amr, int extended)
 {
-    if (extended) {
+    if (extended)
+    {
         filter->can_id = (uint32_t)acr[0] << 21;
         filter->can_id |= (uint32_t)acr[1] << 13;
 
         filter->can_mask = (uint32_t)amr[0] << 21;
         filter->can_mask |= (uint32_t)amr[1] << 13;
         filter->can_mask = ~filter->can_mask & QEMU_CAN_EFF_MASK & ~0x1fff;
-    } else {
+    }
+    else
+    {
         filter->can_id = (uint32_t)acr[0] << 3;
         filter->can_id |= (uint32_t)acr[1] >> 5;
-        if (acr[1] & 0x10) {
+        if (acr[1] & 0x10)
+        {
             filter->can_id |= QEMU_CAN_RTR_FLAG;
         }
 
         filter->can_mask = (uint32_t)amr[0] << 3;
         filter->can_mask |= (uint32_t)amr[1] >> 5;
         filter->can_mask = ~filter->can_mask & QEMU_CAN_SFF_MASK;
-        if (!(amr[1] & 0x10)) {
+        if (!(amr[1] & 0x10))
+        {
             filter->can_mask |= QEMU_CAN_RTR_FLAG;
         }
     }
 }
 
 /* Details in DS-p22, what we need to do here is to test the data. */
-static
-int can_sja_accept_filter(CanSJA1000State *s,
+static int can_sja_accept_filter(CanSJA1000State *s,
                                  const qemu_can_frame *frame)
 {
 
     struct qemu_can_filter filter;
 
-    if (s->clock & 0x80) { /* PeliCAN Mode */
-        if (s->mode & (1 << 3)) { /* Single mode. */
-            if (frame->can_id & QEMU_CAN_EFF_FLAG) { /* EFF */
+    if (s->clock & 0x80)
+    { /* PeliCAN Mode */
+        if (s->mode & (1 << 3))
+        { /* Single mode. */
+            if (frame->can_id & QEMU_CAN_EFF_FLAG)
+            { /* EFF */
                 can_sja_single_filter(&filter,
-                    s->code_mask + 0, s->code_mask + 4, 1);
+                                      s->code_mask + 0, s->code_mask + 4, 1);
 
-                if (!can_bus_filter_match(&filter, frame->can_id)) {
+                if (!can_bus_filter_match(&filter, frame->can_id))
+                {
                     return 0;
                 }
-            } else { /* SFF */
+            }
+            else
+            { /* SFF */
                 can_sja_single_filter(&filter,
-                    s->code_mask + 0, s->code_mask + 4, 0);
+                                      s->code_mask + 0, s->code_mask + 4, 0);
 
-                if (!can_bus_filter_match(&filter, frame->can_id)) {
+                if (!can_bus_filter_match(&filter, frame->can_id))
+                {
                     return 0;
                 }
 
-                if (frame->can_id & QEMU_CAN_RTR_FLAG) { /* RTR */
+                if (frame->can_id & QEMU_CAN_RTR_FLAG)
+                { /* RTR */
                     return 1;
                 }
 
-                if (frame->can_dlc == 0) {
+                if (frame->can_dlc == 0)
+                {
                     return 1;
                 }
 
                 if ((frame->data[0] & ~(s->code_mask[6])) !=
-                   (s->code_mask[2] & ~(s->code_mask[6]))) {
+                    (s->code_mask[2] & ~(s->code_mask[6])))
+                {
                     return 0;
                 }
 
-                if (frame->can_dlc < 2) {
+                if (frame->can_dlc < 2)
+                {
                     return 1;
                 }
 
                 if ((frame->data[1] & ~(s->code_mask[7])) ==
-                    (s->code_mask[3] & ~(s->code_mask[7]))) {
+                    (s->code_mask[3] & ~(s->code_mask[7])))
+                {
                     return 1;
                 }
 
                 return 0;
             }
-        } else { /* Dual mode */
-            if (frame->can_id & QEMU_CAN_EFF_FLAG) { /* EFF */
+        }
+        else
+        { /* Dual mode */
+            if (frame->can_id & QEMU_CAN_EFF_FLAG)
+            { /* EFF */
                 can_sja_dual_filter(&filter,
-                    s->code_mask + 0, s->code_mask + 4, 1);
+                                    s->code_mask + 0, s->code_mask + 4, 1);
 
-                if (can_bus_filter_match(&filter, frame->can_id)) {
+                if (can_bus_filter_match(&filter, frame->can_id))
+                {
                     return 1;
                 }
 
                 can_sja_dual_filter(&filter,
-                    s->code_mask + 2, s->code_mask + 6, 1);
+                                    s->code_mask + 2, s->code_mask + 6, 1);
 
-                if (can_bus_filter_match(&filter, frame->can_id)) {
+                if (can_bus_filter_match(&filter, frame->can_id))
+                {
                     return 1;
                 }
 
                 return 0;
-            } else {
+            }
+            else
+            {
                 can_sja_dual_filter(&filter,
-                    s->code_mask + 0, s->code_mask + 4, 0);
+                                    s->code_mask + 0, s->code_mask + 4, 0);
 
-                if (can_bus_filter_match(&filter, frame->can_id)) {
+                if (can_bus_filter_match(&filter, frame->can_id))
+                {
                     uint8_t expect;
                     uint8_t mask;
                     expect = s->code_mask[1] << 4;
@@ -231,18 +260,20 @@ int can_sja_accept_filter(CanSJA1000State *s,
 
                     mask = s->code_mask[5] << 4;
                     mask |= s->code_mask[7] & 0x0f;
-                        mask = ~mask & 0xff;
+                    mask = ~mask & 0xff;
 
                     if ((frame->data[0] & mask) ==
-                        (expect & mask)) {
+                        (expect & mask))
+                    {
                         return 1;
                     }
                 }
 
                 can_sja_dual_filter(&filter,
-                    s->code_mask + 2, s->code_mask + 6, 0);
+                                    s->code_mask + 2, s->code_mask + 6, 0);
 
-                if (can_bus_filter_match(&filter, frame->can_id)) {
+                if (can_bus_filter_match(&filter, frame->can_id))
+                {
                     return 1;
                 }
 
@@ -259,7 +290,8 @@ static void can_display_msg(const char *prefix, const qemu_can_frame *msg)
     int i;
     FILE *logfile = qemu_log_trylock();
 
-    if (logfile) {
+    if (logfile)
+    {
         fprintf(logfile, "%s%03X [%01d] %s %s",
                 prefix,
                 msg->can_id & QEMU_CAN_EFF_MASK,
@@ -267,7 +299,8 @@ static void can_display_msg(const char *prefix, const qemu_can_frame *msg)
                 msg->can_id & QEMU_CAN_EFF_FLAG ? "EFF" : "SFF",
                 msg->can_id & QEMU_CAN_RTR_FLAG ? "RTR" : "DAT");
 
-        for (i = 0; i < msg->can_dlc; i++) {
+        for (i = 0; i < msg->can_dlc; i++)
+        {
             fprintf(logfile, " %02X", msg->data[i]);
         }
         fprintf(logfile, "\n");
@@ -281,39 +314,47 @@ static void buff2frame_pel(const uint8_t *buff, qemu_can_frame *frame)
 
     frame->flags = 0;
     frame->can_id = 0;
-    if (buff[0] & 0x40) { /* RTR */
+    if (buff[0] & 0x40)
+    { /* RTR */
         frame->can_id = QEMU_CAN_RTR_FLAG;
     }
     frame->can_dlc = buff[0] & 0x0f;
 
-    if (frame->can_dlc > 8) {
+    if (frame->can_dlc > 8)
+    {
         frame->can_dlc = 8;
     }
 
-    if (buff[0] & 0x80) { /* Extended */
+    if (buff[0] & 0x80)
+    { /* Extended */
         frame->can_id |= QEMU_CAN_EFF_FLAG;
         frame->can_id |= buff[1] << 21; /* ID.28~ID.21 */
         frame->can_id |= buff[2] << 13; /* ID.20~ID.13 */
-        frame->can_id |= buff[3] <<  5;
-        frame->can_id |= buff[4] >>  3;
-        for (i = 0; i < frame->can_dlc; i++) {
+        frame->can_id |= buff[3] << 5;
+        frame->can_id |= buff[4] >> 3;
+        for (i = 0; i < frame->can_dlc; i++)
+        {
             frame->data[i] = buff[5 + i];
         }
-        for (; i < 8; i++) {
+        for (; i < 8; i++)
+        {
             frame->data[i] = 0;
         }
-    } else {
-        frame->can_id |= buff[1] <<  3;
-        frame->can_id |= buff[2] >>  5;
-        for (i = 0; i < frame->can_dlc; i++) {
+    }
+    else
+    {
+        frame->can_id |= buff[1] << 3;
+        frame->can_id |= buff[2] >> 5;
+        for (i = 0; i < frame->can_dlc; i++)
+        {
             frame->data[i] = buff[3 + i];
         }
-        for (; i < 8; i++) {
+        for (; i < 8; i++)
+        {
             frame->data[i] = 0;
         }
     }
 }
-
 
 static void buff2frame_bas(const uint8_t *buff, qemu_can_frame *frame)
 {
@@ -321,55 +362,66 @@ static void buff2frame_bas(const uint8_t *buff, qemu_can_frame *frame)
 
     frame->flags = 0;
     frame->can_id = ((buff[0] << 3) & (0xff << 3)) + ((buff[1] >> 5) & 0x07);
-    if (buff[1] & 0x10) { /* RTR */
+    if (buff[1] & 0x10)
+    { /* RTR */
         frame->can_id = QEMU_CAN_RTR_FLAG;
     }
     frame->can_dlc = buff[1] & 0x0f;
 
-    if (frame->can_dlc > 8) {
+    if (frame->can_dlc > 8)
+    {
         frame->can_dlc = 8;
     }
 
-    for (i = 0; i < frame->can_dlc; i++) {
+    for (i = 0; i < frame->can_dlc; i++)
+    {
         frame->data[i] = buff[2 + i];
     }
-    for (; i < 8; i++) {
+    for (; i < 8; i++)
+    {
         frame->data[i] = 0;
     }
 }
-
 
 static int frame2buff_pel(const qemu_can_frame *frame, uint8_t *buff)
 {
     int i;
     int dlen = frame->can_dlc;
 
-    if (frame->can_id & QEMU_CAN_ERR_FLAG) { /* error frame, NOT support now. */
+    if (frame->can_id & QEMU_CAN_ERR_FLAG)
+    { /* error frame, NOT support now. */
         return -1;
     }
 
-    if (dlen > 8) {
+    if (dlen > 8)
+    {
         return -1;
     }
 
     buff[0] = 0x0f & frame->can_dlc; /* DLC */
-    if (frame->can_id & QEMU_CAN_RTR_FLAG) { /* RTR */
+    if (frame->can_id & QEMU_CAN_RTR_FLAG)
+    { /* RTR */
         buff[0] |= (1 << 6);
     }
-    if (frame->can_id & QEMU_CAN_EFF_FLAG) { /* EFF */
+    if (frame->can_id & QEMU_CAN_EFF_FLAG)
+    { /* EFF */
         buff[0] |= (1 << 7);
-        buff[1] = extract32(frame->can_id, 21, 8); /* ID.28~ID.21 */
-        buff[2] = extract32(frame->can_id, 13, 8); /* ID.20~ID.13 */
-        buff[3] = extract32(frame->can_id, 5, 8);  /* ID.12~ID.05 */
+        buff[1] = extract32(frame->can_id, 21, 8);     /* ID.28~ID.21 */
+        buff[2] = extract32(frame->can_id, 13, 8);     /* ID.20~ID.13 */
+        buff[3] = extract32(frame->can_id, 5, 8);      /* ID.12~ID.05 */
         buff[4] = extract32(frame->can_id, 0, 5) << 3; /* ID.04~ID.00,xxx */
-        for (i = 0; i < dlen; i++) {
+        for (i = 0; i < dlen; i++)
+        {
             buff[5 + i] = frame->data[i];
         }
         return dlen + 5;
-    } else { /* SFF */
-        buff[1] = extract32(frame->can_id, 3, 8); /* ID.10~ID.03 */
+    }
+    else
+    {                                                  /* SFF */
+        buff[1] = extract32(frame->can_id, 3, 8);      /* ID.10~ID.03 */
         buff[2] = extract32(frame->can_id, 0, 3) << 5; /* ID.02~ID.00,xxxxx */
-        for (i = 0; i < dlen; i++) {
+        for (i = 0; i < dlen; i++)
+        {
             buff[3 + i] = frame->data[i];
         }
 
@@ -384,249 +436,112 @@ static int frame2buff_bas(const qemu_can_frame *frame, uint8_t *buff)
     int i;
     int dlen = frame->can_dlc;
 
-     /*
-      * EFF, no support for BasicMode
-      * No use for Error frames now,
-      * they could be used in future to update SJA1000 error state
-      */
+    /*
+     * EFF, no support for BasicMode
+     * No use for Error frames now,
+     * they could be used in future to update SJA1000 error state
+     */
     if ((frame->can_id & QEMU_CAN_EFF_FLAG) ||
-       (frame->can_id & QEMU_CAN_ERR_FLAG)) {
+        (frame->can_id & QEMU_CAN_ERR_FLAG))
+    {
         return -1;
     }
 
-    if (dlen > 8) {
+    if (dlen > 8)
+    {
         return -1;
     }
 
-    buff[0] = extract32(frame->can_id, 3, 8); /* ID.10~ID.03 */
+    buff[0] = extract32(frame->can_id, 3, 8);      /* ID.10~ID.03 */
     buff[1] = extract32(frame->can_id, 0, 3) << 5; /* ID.02~ID.00,xxxxx */
-    if (frame->can_id & QEMU_CAN_RTR_FLAG) { /* RTR */
+    if (frame->can_id & QEMU_CAN_RTR_FLAG)
+    { /* RTR */
         buff[1] |= (1 << 4);
     }
     buff[1] |= frame->can_dlc & 0x0f;
-    for (i = 0; i < dlen; i++) {
+    for (i = 0; i < dlen; i++)
+    {
         buff[2 + i] = frame->data[i];
     }
 
     return dlen + 2;
 }
 
-static void can_sja_update_pel_irq(CanSJA1000State *s)
+void can_sja_update_pel_irq(CanSJA1000State *s)
 {
-    if (s->interrupt_en & s->interrupt_pel) {
+    if (s->interrupt_en & s->interrupt_pel)
+    {
         qemu_irq_raise(s->irq);
-    } else {
+    }
+    else
+    {
         qemu_irq_lower(s->irq);
     }
 }
 
-static void can_sja_update_bas_irq(CanSJA1000State *s)
+void can_sja_update_bas_irq(CanSJA1000State *s)
 {
-    if ((s->control >> 1) & s->interrupt_bas) {
+    if ((s->control >> 1) & s->interrupt_bas)
+    {
         qemu_irq_raise(s->irq);
-    } else {
+    }
+    else
+    {
         qemu_irq_lower(s->irq);
     }
-}
-
-
-#include <stdio.h>
-#include <stdint.h>
-#include <string.h>
-#include <errno.h>
-#include <unistd.h>
-#include <sys/socket.h>
-
-#include <time.h>
-#include <stdint.h>
-#include <stdio.h>
-
-
-
-
-
-#define CAN_DEBUG_LOG "/tmp/can-arbiter-debug.log"
-
-#include <stdio.h>
-#include <stdint.h>
-#include <time.h>
-
-#include <stdio.h>
-#include <stdint.h>
-#include <time.h>
-#include <inttypes.h>
-
-static int can_send_to_arbiter(qemu_can_frame frame,
-                               ArbiterResponse *response,
-                               CanSJA1000State *s)
-{
-    unsigned int len = frame.can_dlc;
-    if (len > 64)
-        len = 64;
-
-    CAN_LOG("PERF TEST A: CAN_LOG first call");
-    CAN_LOG("PERF TEST B: CAN_LOG second call");
-
-    CAN_LOG("TX: before send()");
-    CAN_LOG("TX: before send() confirmation");
-
-    ssize_t sent;
-
-    do {
-        sent = send(s->arbiter_fd, &frame, sizeof(frame), 0);
-    } while (sent < 0 && errno == EINTR);
-
-    CAN_LOG("TX: after send(), sent=%zd", sent);
-    CAN_LOG("TX: after send() confirmation, sent=%zd", sent);
-
-    if (sent != sizeof(frame)) {
-        CAN_LOG("TX ERROR: send failed: %s",
-                sent < 0 ? strerror(errno) : "incomplete packet");
-        CAN_LOG("TX ERROR: send failed confirmation");
-
-        close(s->arbiter_fd);
-        s->arbiter_fd = -1;
-        return -1;
-    }
-
-    CAN_LOG("RX: before blocking recv()");
-    CAN_LOG("RX: before blocking recv() confirmation");
-
-    ssize_t received;
-
-    do {
-        received = recv(
-            s->arbiter_fd,
-            response,
-            sizeof(*response),
-            MSG_TRUNC
-        );
-    } while (received < 0 && errno == EINTR);
-
-    CAN_LOG("RX: after recv(), received=%zd", received);
-    CAN_LOG("RX: after recv() confirmation, received=%zd", received);
-
-    if (received <= 0 || (size_t)received != sizeof(*response)) {
-        CAN_LOG("RX ERROR: %s",
-                received < 0 ? strerror(errno) :
-                received == 0 ? "connection closed" :
-                "invalid response packet size");
-        CAN_LOG("RX ERROR: confirmation");
-
-        close(s->arbiter_fd);
-        s->arbiter_fd = -1;
-        return -1;
-    }
-
-    CAN_LOG("FUNCTION: before return");
-    CAN_LOG("FUNCTION: before return confirmation");
-
-    return 0;
-}
-
-static int can_notify_arbiter_tx_complete(CanSJA1000State *s)
-{
-    ArbiterMessage msg = {
-        .type = ARBITER_MSG_TX_COMPLETE
-    };
-
-    // CAN_LOG("========================================");
-    // CAN_LOG("TX_COMPLETE: function called");
-    // CAN_LOG("TX_COMPLETE: arbiter_fd=%d", s->arbiter_fd);
-    // CAN_LOG("TX_COMPLETE: sizeof(msg)=%zu", sizeof(msg));
-    // CAN_LOG("TX_COMPLETE: message type=%d", msg.type);
-
-    if (s->arbiter_fd < 0) {
-        // CAN_LOG("TX_COMPLETE ERROR: invalid arbiter_fd");
-        return -1;
-    }
-
-    /* Nachricht als SOCK_SEQPACKET senden */
-    ssize_t n;
-
-    do {
-        // CAN_LOG("TX_COMPLETE: calling send()");
-
-        n = send(s->arbiter_fd,
-                 &msg,
-                 sizeof(msg),
-                 MSG_NOSIGNAL);
-
-    } while (n < 0 && errno == EINTR);
-
-    // CAN_LOG("TX_COMPLETE: send returned %zd", n);
-
-    if (n < 0) {
-        // CAN_LOG("TX_COMPLETE ERROR: send failed: %s",
-        //         strerror(errno));
-        return -1;
-    }
-
-    if (n != sizeof(msg)) {
-        // CAN_LOG("TX_COMPLETE ERROR: invalid sent size: %zd (expected %zu)",
-        //         n, sizeof(msg));
-        return -1;
-    }
-
-    // CAN_LOG("TX_COMPLETE: successfully sent %zd bytes", n);
-
-    /* Gesendete Bytes ausgeben */
-    // uint8_t *p = (uint8_t *)&msg;
-
-    // CAN_LOG("TX_COMPLETE DATA: %02X %02X %02X %02X",
-    //         p[0], p[1], p[2], p[3]);
-
-    CAN_LOG("TX_COMPLETE: send finished");
-    // CAN_LOG("========================================");
-
-    return 0;
 }
 
 void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
                        unsigned size)
 {
-    qemu_can_frame   frame;
-    uint32_t         tmp;
-    uint8_t          tmp8, count;
-
+    qemu_can_frame frame;
+    uint32_t tmp;
+    uint8_t tmp8, count;
 
     DPRINTF("write 0x%02llx addr 0x%02x\n",
             (unsigned long long)val, (unsigned int)addr);
 
-    if (addr > CAN_SJA_MEM_SIZE) {
+    if (addr > CAN_SJA_MEM_SIZE)
+    {
         return;
     }
 
-    if (s->clock & 0x80) { /* PeliCAN Mode */
-        switch (addr) {
+    if (s->clock & 0x80)
+    { /* PeliCAN Mode */
+        switch (addr)
+        {
         case SJA_MOD: /* Mode register */
             s->mode = 0x1f & val;
-            if ((s->mode & 0x01) && ((val & 0x01) == 0)) {
+            if ((s->mode & 0x01) && ((val & 0x01) == 0))
+            {
                 /* Go to operation mode from reset mode. */
-                if (s->mode & (1 << 3)) { /* Single mode. */
+                if (s->mode & (1 << 3))
+                { /* Single mode. */
                     /* For EFF */
                     can_sja_single_filter(&s->filter[0],
-                        s->code_mask + 0, s->code_mask + 4, 1);
+                                          s->code_mask + 0, s->code_mask + 4, 1);
 
                     /* For SFF */
                     can_sja_single_filter(&s->filter[1],
-                        s->code_mask + 0, s->code_mask + 4, 0);
+                                          s->code_mask + 0, s->code_mask + 4, 0);
 
                     can_bus_client_set_filters(&s->bus_client, s->filter, 2);
-                } else { /* Dual mode */
+                }
+                else
+                { /* Dual mode */
                     /* For EFF */
                     can_sja_dual_filter(&s->filter[0],
-                        s->code_mask + 0, s->code_mask + 4, 1);
+                                        s->code_mask + 0, s->code_mask + 4, 1);
 
                     can_sja_dual_filter(&s->filter[1],
-                        s->code_mask + 2, s->code_mask + 6, 1);
+                                        s->code_mask + 2, s->code_mask + 6, 1);
 
                     /* For SFF */
                     can_sja_dual_filter(&s->filter[2],
-                        s->code_mask + 0, s->code_mask + 4, 0);
+                                        s->code_mask + 0, s->code_mask + 4, 0);
 
                     can_sja_dual_filter(&s->filter[3],
-                        s->code_mask + 2, s->code_mask + 6, 0);
+                                        s->code_mask + 2, s->code_mask + 6, 0);
 
                     can_bus_client_set_filters(&s->bus_client, s->filter, 4);
                 }
@@ -637,22 +552,45 @@ void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
             break;
 
         case SJA_CMR: /* Command register. */
-            if (0x01 & val) { /* Send transmission request. */
+            if (0x01 & val)
+            { /* Send transmission request. */
+
+                start_transmission = get_ptp_clock_time(s);
+                start_tx = start_transmission;
+                CAN_LOG("%" PRIu64 ", ", start_transmission);
                 buff2frame_pel(s->tx_buff, &frame);
 
                 ArbiterResponse response;
 
-                if (can_send_to_arbiter(frame, &response, s) == 0) {
+                // int64_t duration_ns;
+                // int64_t now_ns;
 
+                // /* Aktuelle QEMU-Zeit ermitteln */
+                // now_ns = qemu_clock_get_ns(QEMU_CLOCK_HOST);
 
-                    if (response.arbitration_lost) {
-                        printf("Arbitration verloren!\n");
-                        return;
-                    }
+                // /* Übertragungsdauer berechnen */
+                // duration_ns = can_frame_duration_ns(
+                //     frame,
+                //     s->can_bitrate);
+
+                // /* Absoluten Zeitpunkt des Übertragungsendes berechnen */
+                // int64_t transmission_end_time = now_ns + duration_ns;
+
+                can_send_to_arbiter(frame, &response, s);
+                // CAN_LOG("Start Transmission: %" PRIu64 " ns", response.timestamp);
+                if (response.arbitration_lost)
+                {
+                    printf("Arbitration verloren!\n");
+                    can_setup_later_transmission_retry(s, frame, response.timestamp);
+                    CAN_LOG("Arbitration Lost,");
+                    return;
                 }
+                CAN_LOG("Arbitration Won,");
+                can_start_transmission_timer(s, &frame, response.timestamp);
 
-                if (DEBUG_FILTER) {
-                    can_display_msg("[cansja]: Tx request " , &frame);
+                if (DEBUG_FILTER)
+                {
+                    can_display_msg("[cansja]: Tx request ", &frame);
                 }
 
                 /*
@@ -662,38 +600,43 @@ void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
                  */
                 s->status_pel &= ~(3 << 2);
 
-                can_bus_client_send(&s->bus_client, &frame, 1);
-                can_notify_arbiter_tx_complete(s);
-                /*
-                 * Set transmission complete status
-                 * and Transmit Buffer Status.
-                 */
-                s->status_pel |= (3 << 2);
+                // can_bus_client_send(&s->bus_client, &frame, 1);
+                // can_notify_arbiter_tx_complete(s);
+                // /*
+                //  * Set transmission complete status
+                //  * and Transmit Buffer Status.
+                //  */
+                // s->status_pel |= (3 << 2);
 
-                /* Clear transmit status. */
-                s->status_pel &= ~(1 << 5);
-                s->interrupt_pel |= 0x02;
-                can_sja_update_pel_irq(s);
-
-                
+                // /* Clear transmit status. */
+                // s->status_pel &= ~(1 << 5);
+                // s->interrupt_pel |= 0x02;
+                // can_sja_update_pel_irq(s);
             }
-            if (0x04 & val) { /* Release Receive Buffer */
-                if (s->rxmsg_cnt <= 0) {
+            if (0x04 & val)
+            { /* Release Receive Buffer */
+                if (s->rxmsg_cnt <= 0)
+                {
                     break;
                 }
 
-                tmp8 = s->rx_buff[s->rxbuf_start]; count = 0;
-                if (tmp8 & (1 << 7)) { /* EFF */
+                tmp8 = s->rx_buff[s->rxbuf_start];
+                count = 0;
+                if (tmp8 & (1 << 7))
+                { /* EFF */
                     count += 2;
                 }
                 count += 3;
-                if (!(tmp8 & (1 << 6))) { /* DATA */
+                if (!(tmp8 & (1 << 6)))
+                { /* DATA */
                     count += (tmp8 & 0x0f);
                 }
 
-                if (DEBUG_FILTER) {
+                if (DEBUG_FILTER)
+                {
                     qemu_log("[cansja]: message released from "
-                             "Rx FIFO cnt=%d, count=%d\n", s->rx_cnt, count);
+                             "Rx FIFO cnt=%d, count=%d\n",
+                             s->rx_cnt, count);
                 }
 
                 s->rxbuf_start += count;
@@ -701,33 +644,39 @@ void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
 
                 s->rx_cnt -= count;
                 s->rxmsg_cnt--;
-                if (s->rxmsg_cnt == 0) {
+                if (s->rxmsg_cnt == 0)
+                {
                     s->status_pel &= ~(1 << 0);
                     s->interrupt_pel &= ~(1 << 0);
                     can_sja_update_pel_irq(s);
                 }
             }
-            if (0x08 & val) { /* Clear data overrun */
+            if (0x08 & val)
+            { /* Clear data overrun */
                 s->status_pel &= ~(1 << 1);
                 s->interrupt_pel &= ~(1 << 3);
                 can_sja_update_pel_irq(s);
             }
             break;
-        case SJA_SR: /* Status register */
-        case SJA_IR: /* Interrupt register */
-            break; /* Do nothing */
+        case SJA_SR:  /* Status register */
+        case SJA_IR:  /* Interrupt register */
+            break;    /* Do nothing */
         case SJA_IER: /* Interrupt enable register */
             s->interrupt_en = val;
             break;
-        case 16: /* RX frame information addr16-28. */
+        case 16:                       /* RX frame information addr16-28. */
             s->status_pel |= (1 << 5); /* Set transmit status. */
             /* fallthrough */
         case 17 ... 28:
-            if (s->mode & 0x01) { /* Reset mode */
-                if (addr < 24) {
+            if (s->mode & 0x01)
+            { /* Reset mode */
+                if (addr < 24)
+                {
                     s->code_mask[addr - 16] = val;
                 }
-            } else { /* Operation mode */
+            }
+            else
+            {                                /* Operation mode */
                 s->tx_buff[addr - 16] = val; /* Store to TX buffer directly. */
             }
             break;
@@ -735,10 +684,14 @@ void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
             s->clock = val;
             break;
         }
-    } else { /* Basic Mode */
-        switch (addr) {
+    }
+    else
+    { /* Basic Mode */
+        switch (addr)
+        {
         case SJA_BCAN_CTR: /* Control register, addr 0 */
-            if ((s->control & 0x01) && ((val & 0x01) == 0)) {
+            if ((s->control & 0x01) && ((val & 0x01) == 0))
+            {
                 /* Go to operation mode from reset mode. */
                 s->filter[0].can_id = (s->code << 3) & (0xff << 3);
                 tmp = (~(s->mask << 3)) & (0xff << 3);
@@ -748,29 +701,27 @@ void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
 
                 s->rxmsg_cnt = 0;
                 s->rx_cnt = 0;
-            } else if (!(s->control & 0x01) && !(val & 0x01)) {
+            }
+            else if (!(s->control & 0x01) && !(val & 0x01))
+            {
                 can_sja_software_reset(s);
             }
 
             s->control = 0x1f & val;
             break;
         case SJA_BCAN_CMR: /* Command register, addr 1 */
-            if (0x01 & val) { /* Send transmission request. */
+            if (0x01 & val)
+            { /* Send transmission request. */
+                start_transmission = get_ptp_clock_time(s);
                 buff2frame_bas(s->tx_buff, &frame);
 
                 ArbiterResponse response;
 
-                if (can_send_to_arbiter(frame, &response, s) == 0) {
+                can_send_to_arbiter(frame, &response, s);
 
-
-                    if (response.arbitration_lost) {
-                        printf("Arbitration verloren!\n");
-                        return;
-                    }
-                }
-
-                if (DEBUG_FILTER) {
-                    can_display_msg("[cansja]: Tx request " , &frame);
+                if (DEBUG_FILTER)
+                {
+                    can_display_msg("[cansja]: Tx request ", &frame);
                 }
 
                 /*
@@ -779,32 +730,35 @@ void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
                  */
                 s->status_bas &= ~(3 << 2);
 
-                /* write to the backends. */
-                can_bus_client_send(&s->bus_client, &frame, 1);
-                can_notify_arbiter_tx_complete(s);
-                /*
-                 * Set transmission complete status,
-                 * and Transmit Buffer Status.
-                 */
-                s->status_bas |= (3 << 2);
+                // /* write to the backends. */
+                // can_bus_client_send(&s->bus_client, &frame, 1);
+                // can_notify_arbiter_tx_complete(s);
+                // /*
+                //  * Set transmission complete status,
+                //  * and Transmit Buffer Status.
+                //  */
+                // s->status_bas |= (3 << 2);
 
-                /* Clear transmit status. */
-                s->status_bas &= ~(1 << 5);
-                s->interrupt_bas |= 0x02;
-                can_sja_update_bas_irq(s);
-                
+                // /* Clear transmit status. */
+                // s->status_bas &= ~(1 << 5);
+                // s->interrupt_bas |= 0x02;
+                // can_sja_update_bas_irq(s);
             }
-            if (0x04 & val) { /* Release Receive Buffer */
-                if (s->rxmsg_cnt <= 0) {
+            if (0x04 & val)
+            { /* Release Receive Buffer */
+                if (s->rxmsg_cnt <= 0)
+                {
                     break;
                 }
 
                 tmp8 = s->rx_buff[(s->rxbuf_start + 1) % SJA_RCV_BUF_LEN];
                 count = 2 + (tmp8 & 0x0f);
 
-                if (DEBUG_FILTER) {
+                if (DEBUG_FILTER)
+                {
                     qemu_log("[cansja]: message released from "
-                             "Rx FIFO cnt=%d, count=%d\n", s->rx_cnt, count);
+                             "Rx FIFO cnt=%d, count=%d\n",
+                             s->rx_cnt, count);
                 }
 
                 s->rxbuf_start += count;
@@ -812,13 +766,15 @@ void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
                 s->rx_cnt -= count;
                 s->rxmsg_cnt--;
 
-                if (s->rxmsg_cnt == 0) {
+                if (s->rxmsg_cnt == 0)
+                {
                     s->status_bas &= ~(1 << 0);
                     s->interrupt_bas &= ~(1 << 0);
                     can_sja_update_bas_irq(s);
                 }
             }
-            if (0x08 & val) { /* Clear data overrun */
+            if (0x08 & val)
+            { /* Clear data overrun */
                 s->status_bas &= ~(1 << 1);
                 s->interrupt_bas &= ~(1 << 3);
                 can_sja_update_bas_irq(s);
@@ -834,7 +790,8 @@ void can_sja_mem_write(CanSJA1000State *s, hwaddr addr, uint64_t val,
             s->status_bas |= (1 << 5); /* Set transmit status. */
             /* fallthrough */
         case 11 ... 19:
-            if ((s->control & 0x01) == 0) { /* Operation mode */
+            if ((s->control & 0x01) == 0)
+            {                                /* Operation mode */
                 s->tx_buff[addr - 10] = val; /* Store to TX buffer directly. */
             }
             break;
@@ -851,16 +808,19 @@ uint64_t can_sja_mem_read(CanSJA1000State *s, hwaddr addr, unsigned size)
 
     DPRINTF("read addr 0x%02x ...\n", (unsigned int)addr);
 
-    if (addr > CAN_SJA_MEM_SIZE) {
+    if (addr > CAN_SJA_MEM_SIZE)
+    {
         return 0;
     }
 
-    if (s->clock & 0x80) { /* PeliCAN Mode */
-        switch (addr) {
+    if (s->clock & 0x80)
+    { /* PeliCAN Mode */
+        switch (addr)
+        {
         case SJA_MOD: /* Mode register, addr 0 */
             temp = s->mode;
             break;
-        case SJA_CMR: /* Command register, addr 1 */
+        case SJA_CMR:    /* Command register, addr 1 */
             temp = 0x00; /* Command register, cannot be read. */
             break;
         case SJA_SR: /* Status register, addr 2 */
@@ -869,7 +829,8 @@ uint64_t can_sja_mem_read(CanSJA1000State *s, hwaddr addr, unsigned size)
         case SJA_IR: /* Interrupt register, addr 3 */
             temp = s->interrupt_pel;
             s->interrupt_pel = 0;
-            if (s->rxmsg_cnt) {
+            if (s->rxmsg_cnt)
+            {
                 s->interrupt_pel |= (1 << 0); /* Receive interrupt. */
             }
             can_sja_update_pel_irq(s);
@@ -877,28 +838,34 @@ uint64_t can_sja_mem_read(CanSJA1000State *s, hwaddr addr, unsigned size)
         case SJA_IER: /* Interrupt enable register, addr 4 */
             temp = s->interrupt_en;
             break;
-        case 5: /* Reserved */
-        case 6: /* Bus timing 0, hardware related, not support now. */
-        case 7: /* Bus timing 1, hardware related, not support now. */
-        case 8: /*
-                 * Output control register, hardware related,
-                 * not supported for now.
-                 */
-        case 9: /* Test. */
+        case 5:         /* Reserved */
+        case 6:         /* Bus timing 0, hardware related, not support now. */
+        case 7:         /* Bus timing 1, hardware related, not support now. */
+        case 8:         /*
+                         * Output control register, hardware related,
+                         * not supported for now.
+                         */
+        case 9:         /* Test. */
         case 10 ... 15: /* Reserved */
             temp = 0x00;
             break;
 
         case 16 ... 28:
-            if (s->mode & 0x01) { /* Reset mode */
-                if (addr < 24) {
+            if (s->mode & 0x01)
+            { /* Reset mode */
+                if (addr < 24)
+                {
                     temp = s->code_mask[addr - 16];
-                } else {
+                }
+                else
+                {
                     temp = 0x00;
                 }
-            } else { /* Operation mode */
+            }
+            else
+            { /* Operation mode */
                 temp = s->rx_buff[(s->rxbuf_start + addr - 16) %
-                       SJA_RCV_BUF_LEN];
+                                  SJA_RCV_BUF_LEN];
             }
             break;
         case SJA_CDR:
@@ -907,8 +874,11 @@ uint64_t can_sja_mem_read(CanSJA1000State *s, hwaddr addr, unsigned size)
         default:
             temp = 0xff;
         }
-    } else { /* Basic Mode */
-        switch (addr) {
+    }
+    else
+    { /* Basic Mode */
+        switch (addr)
+        {
         case SJA_BCAN_CTR: /* Control register, addr 0 */
             temp = s->control;
             break;
@@ -918,7 +888,8 @@ uint64_t can_sja_mem_read(CanSJA1000State *s, hwaddr addr, unsigned size)
         case SJA_BCAN_IR: /* Interrupt register, addr 3 */
             temp = s->interrupt_bas;
             s->interrupt_bas = 0;
-            if (s->rxmsg_cnt) {
+            if (s->rxmsg_cnt)
+            {
                 s->interrupt_bas |= (1 << 0); /* Receive interrupt. */
             }
             can_sja_update_bas_irq(s);
@@ -950,17 +921,32 @@ bool can_sja_can_receive(CanBusClientState *client)
 {
     CanSJA1000State *s = container_of(client, CanSJA1000State, bus_client);
 
-    if (s->clock & 0x80) { /* PeliCAN Mode */
-        if (s->mode & 0x01) { /* reset mode. */
+    if (s->clock & 0x80)
+    { /* PeliCAN Mode */
+        if (s->mode & 0x01)
+        { /* Reset Mode */
             return false;
         }
-    } else { /* BasicCAN mode */
-        if (s->control & 0x01) {
+
+        if (s->status_pel & (1 << 5))
+        { /* Transmit Status: Controller is transmitting */
+            return false;
+        }
+    }
+    else
+    { /* BasicCAN Mode */
+        if (s->control & 0x01)
+        { /* Reset Mode */
+            return false;
+        }
+
+        if (s->status_bas & (1 << 5))
+        { /* Transmit Status: Controller is transmitting */
             return false;
         }
     }
 
-    return true; /* always return true, when operation mode */
+    return true;
 }
 
 ssize_t can_sja_receive(CanBusClientState *client, const qemu_can_frame *frames,
@@ -972,47 +958,63 @@ ssize_t can_sja_receive(CanBusClientState *client, const qemu_can_frame *frames,
     int ret = -1;
     const qemu_can_frame *frame = frames;
 
-    if (frames_cnt <= 0) {
+
+    if (!can_sja_can_receive(client))
+    {
         return 0;
     }
-    if (frame->flags & QEMU_CAN_FRMF_TYPE_FD) {
-        if (DEBUG_FILTER) {
+    if (frames_cnt <= 0)
+    {
+        return 0;
+    }
+    if (frame->flags & QEMU_CAN_FRMF_TYPE_FD)
+    {
+        if (DEBUG_FILTER)
+        {
             can_display_msg("[cansja]: ignor fd frame ", frame);
         }
         return 1;
     }
 
-    if (DEBUG_FILTER) {
+    if (DEBUG_FILTER)
+    {
         can_display_msg("[cansja]: receive ", frame);
     }
 
-    if (s->clock & 0x80) { /* PeliCAN Mode */
+    if (s->clock & 0x80)
+    { /* PeliCAN Mode */
 
         /* the CAN controller is receiving a message */
         s->status_pel |= (1 << 4);
 
-        if (can_sja_accept_filter(s, frame) == 0) {
+        if (can_sja_accept_filter(s, frame) == 0)
+        {
             s->status_pel &= ~(1 << 4);
-            if (DEBUG_FILTER) {
+            if (DEBUG_FILTER)
+            {
                 qemu_log("[cansja]: filter rejects message\n");
             }
             return ret;
         }
 
         ret = frame2buff_pel(frame, rcv);
-        if (ret < 0) {
+        if (ret < 0)
+        {
             s->status_pel &= ~(1 << 4);
-            if (DEBUG_FILTER) {
+            if (DEBUG_FILTER)
+            {
                 qemu_log("[cansja]: message store failed\n");
             }
             return ret; /* maybe not support now. */
         }
 
-        if (s->rx_cnt + ret > SJA_RCV_BUF_LEN) { /* Data overrun. */
+        if (s->rx_cnt + ret > SJA_RCV_BUF_LEN)
+        {                              /* Data overrun. */
             s->status_pel |= (1 << 1); /* Overrun status */
             s->interrupt_pel |= (1 << 3);
             s->status_pel &= ~(1 << 4);
-            if (DEBUG_FILTER) {
+            if (DEBUG_FILTER)
+            {
                 qemu_log("[cansja]: receive FIFO overrun\n");
             }
             can_sja_update_pel_irq(s);
@@ -1020,11 +1022,13 @@ ssize_t can_sja_receive(CanBusClientState *client, const qemu_can_frame *frames,
         }
         s->rx_cnt += ret;
         s->rxmsg_cnt++;
-        if (DEBUG_FILTER) {
+        if (DEBUG_FILTER)
+        {
             qemu_log("[cansja]: message stored in receive FIFO\n");
         }
 
-        for (i = 0; i < ret; i++) {
+        for (i = 0; i < ret; i++)
+        {
             s->rx_buff[(s->rx_ptr++) % SJA_RCV_BUF_LEN] = rcv[i];
         }
         s->rx_ptr %= SJA_RCV_BUF_LEN; /* update the pointer. */
@@ -1033,26 +1037,32 @@ ssize_t can_sja_receive(CanBusClientState *client, const qemu_can_frame *frames,
         s->interrupt_pel |= 0x01;
         s->status_pel &= ~(1 << 4);
         can_sja_update_pel_irq(s);
-    } else { /* BasicCAN mode */
+    }
+    else
+    { /* BasicCAN mode */
 
         /* the CAN controller is receiving a message */
         s->status_bas |= (1 << 4);
 
         ret = frame2buff_bas(frame, rcv);
-        if (ret < 0) {
+        if (ret < 0)
+        {
             s->status_bas &= ~(1 << 4);
-            if (DEBUG_FILTER) {
+            if (DEBUG_FILTER)
+            {
                 qemu_log("[cansja]: message store failed\n");
             }
             return ret; /* maybe not support now. */
         }
 
-        if (s->rx_cnt + ret > SJA_RCV_BUF_LEN) { /* Data overrun. */
+        if (s->rx_cnt + ret > SJA_RCV_BUF_LEN)
+        {                              /* Data overrun. */
             s->status_bas |= (1 << 1); /* Overrun status */
             s->status_bas &= ~(1 << 4);
             s->interrupt_bas |= (1 << 3);
             can_sja_update_bas_irq(s);
-            if (DEBUG_FILTER) {
+            if (DEBUG_FILTER)
+            {
                 qemu_log("[cansja]: receive FIFO overrun\n");
             }
             return ret;
@@ -1060,11 +1070,13 @@ ssize_t can_sja_receive(CanBusClientState *client, const qemu_can_frame *frames,
         s->rx_cnt += ret;
         s->rxmsg_cnt++;
 
-        if (DEBUG_FILTER) {
+        if (DEBUG_FILTER)
+        {
             qemu_log("[cansja]: message stored\n");
         }
 
-        for (i = 0; i < ret; i++) {
+        for (i = 0; i < ret; i++)
+        {
             s->rx_buff[(s->rx_ptr++) % SJA_RCV_BUF_LEN] = rcv[i];
         }
         s->rx_ptr %= SJA_RCV_BUF_LEN; /* update the pointer. */
@@ -1082,16 +1094,17 @@ static CanBusClientInfo can_sja_bus_client_info = {
     .receive = can_sja_receive,
 };
 
-
 int can_sja_connect_to_bus(CanSJA1000State *s, CanBusState *bus)
 {
     s->bus_client.info = &can_sja_bus_client_info;
 
-    if (!bus) {
+    if (!bus)
+    {
         return -EINVAL;
     }
 
-    if (can_bus_insert_client(bus, &s->bus_client) < 0) {
+    if (can_bus_insert_client(bus, &s->bus_client) < 0)
+    {
         return -1;
     }
 
@@ -1103,10 +1116,33 @@ void can_sja_disconnect(CanSJA1000State *s)
     can_bus_remove_client(&s->bus_client);
 
     /* Verbindung zum CAN-Arbiter schließen */
-    if (s->arbiter_fd >= 0) {
+    if (s->arbiter_fd >= 0)
+    {
         close(s->arbiter_fd);
         s->arbiter_fd = -1;
     }
+
+    if (s->ptp_fd >= 0)
+    {
+        close(s->ptp_fd);
+        s->ptp_fd = -1;
+    }
+}
+
+static int init_ptp_clock(CanSJA1000State *s)
+{
+    // PTP Hardware Clock öffnen
+    s->ptp_fd = open("/dev/ptp0", O_RDONLY);
+
+    if (s->ptp_fd < 0)
+    {
+        perror("open /dev/ptp0");
+        return 1;
+    }
+
+    // Clock-ID erzeugen
+    s->ptp_clock_id = FD_TO_CLOCKID(s->ptp_fd);
+    return 0;
 }
 
 int can_sja_init(CanSJA1000State *s, qemu_irq irq)
@@ -1119,10 +1155,31 @@ int can_sja_init(CanSJA1000State *s, qemu_irq irq)
 
     can_arbiter_connect(s);
 
+    init_ptp_clock(s);
+
+    FILE *f = fopen(CAN_DEBUG_LOG, "a");
+
+    if (f) {
+        fprintf(f, "Start Time, Theoretic End Time, End Time, Duration\n");
+        fclose(f);
+    }
+
+
+    s->tx_timer = timer_new_ns(
+        QEMU_CLOCK_HOST,
+        can_tx_complete,
+        s);
+
+    s->wait_timer = timer_new_ns(
+        QEMU_CLOCK_HOST,
+        can_transmission_retry,
+        s);
+
     return 0;
 }
 
-static int can_arbiter_connect(CanSJA1000State *s) {
+static int can_arbiter_connect(CanSJA1000State *s)
+{
 
     struct sockaddr_un addr;
 
@@ -1131,7 +1188,8 @@ static int can_arbiter_connect(CanSJA1000State *s) {
 
     s->arbiter_fd = socket(AF_UNIX, SOCK_SEQPACKET, 0);
 
-    if (s->arbiter_fd < 0) {
+    if (s->arbiter_fd < 0)
+    {
         return -1;
     }
 
@@ -1139,7 +1197,8 @@ static int can_arbiter_connect(CanSJA1000State *s) {
     memset(&addr, 0, sizeof(addr));
     addr.sun_family = AF_UNIX;
 
-    if (strlen(ARBITER_SOCKET_PATH) >= sizeof(addr.sun_path)) {
+    if (strlen(ARBITER_SOCKET_PATH) >= sizeof(addr.sun_path))
+    {
         goto error;
     }
 
@@ -1150,37 +1209,39 @@ static int can_arbiter_connect(CanSJA1000State *s) {
     /* Verbindung zum Arbiter herstellen */
     if (connect(s->arbiter_fd,
                 (struct sockaddr *)&addr,
-                sizeof(addr)) < 0) {
+                sizeof(addr)) < 0)
+    {
         close(s->arbiter_fd);
         return -1;
     }
 
     return 0;
 
-    error:
-        close(s->arbiter_fd);
-        s->arbiter_fd = -1;
+error:
+    close(s->arbiter_fd);
+    s->arbiter_fd = -1;
 
-        return -1;
+    return -1;
 }
 
 const VMStateDescription vmstate_qemu_can_filter = {
     .name = "qemu_can_filter",
     .version_id = 1,
     .minimum_version_id = 1,
-    .fields = (const VMStateField[]) {
+    .fields = (const VMStateField[]){
         VMSTATE_UINT32(can_id, qemu_can_filter),
         VMSTATE_UINT32(can_mask, qemu_can_filter),
-        VMSTATE_END_OF_LIST()
-    }
-};
+        VMSTATE_END_OF_LIST()}};
 
 static int can_sja_post_load(void *opaque, int version_id)
 {
     CanSJA1000State *s = opaque;
-    if (s->clock & 0x80) { /* PeliCAN Mode */
+    if (s->clock & 0x80)
+    { /* PeliCAN Mode */
         can_sja_update_pel_irq(s);
-    } else {
+    }
+    else
+    {
         can_sja_update_bas_irq(s);
     }
     return 0;
@@ -1192,7 +1253,7 @@ const VMStateDescription vmstate_can_sja = {
     .version_id = 1,
     .minimum_version_id = 1,
     .post_load = can_sja_post_load,
-    .fields = (const VMStateField[]) {
+    .fields = (const VMStateField[]){
         VMSTATE_UINT8(mode, CanSJA1000State),
 
         VMSTATE_UINT8(status_pel, CanSJA1000State),
@@ -1220,7 +1281,4 @@ const VMStateDescription vmstate_can_sja = {
         VMSTATE_STRUCT_ARRAY(filter, CanSJA1000State, 4, 0,
                              vmstate_qemu_can_filter, qemu_can_filter),
 
-
-        VMSTATE_END_OF_LIST()
-    }
-};
+        VMSTATE_END_OF_LIST()}};
